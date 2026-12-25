@@ -2,10 +2,12 @@ import { useEffect, useSyncExternalStore } from 'react'
 import { AiRadar } from './AiRadar'
 import { Findings } from './Findings'
 import { Infrastructure } from './Infrastructure'
+import { Summary } from './Summary'
 import { Technical } from './Technical'
 import { Tests } from './Tests'
 
 const pages = [
+  { path: 'summary', name: 'Summary', title: 'AI Radar: summary', Page: Summary },
   { path: 'findings', name: 'Findings', title: 'AI Radar: findings', Page: Findings },
   { path: 'tests', name: 'Our tests', title: 'AI Radar: our tests', Page: Tests },
   { path: '', name: 'Proposal', title: 'AI Radar', Page: AiRadar },

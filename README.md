@@ -38,7 +38,7 @@ To edit the page, run `cd web && npm install && npm run dev` and open http://loc
 To check the backend, run `cd server && npm install && npm test && npm run check`.
 To change the schema, edit `server/src/schema.ts`, then run `npm run schema -- --name what_changed`.
 
-The page has five tabs: Findings, Our tests, Proposal, Technical and Infrastructure. Each is one file in `web/src`.
+The page has six tabs: Summary, Findings, Our tests, Proposal, Technical and Infrastructure. Each is one file in `web/src`.
 
 ## Run our own tests
 
