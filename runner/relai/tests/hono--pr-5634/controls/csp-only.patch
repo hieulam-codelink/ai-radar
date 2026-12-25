@@ -1,0 +1,13 @@
+diff --git a/src/middleware/secure-headers/secure-headers.ts b/src/middleware/secure-headers/secure-headers.ts
+index 1962462d..e9aae5db 100644
+--- a/src/middleware/secure-headers/secure-headers.ts
++++ b/src/middleware/secure-headers/secure-headers.ts
+@@ -339,7 +339,7 @@ function getReportToOptions(reportTo: SecureHeadersOptions['reportTo'] = []): st
+ 
+ function setHeaders(ctx: Context, headersToSet: [string, string][], overwrite: boolean) {
+   headersToSet.forEach(([header, value]) => {
+-    if (!overwrite && ctx.res.headers.has(header)) {
++    if (!overwrite && header === 'Content-Security-Policy' && ctx.res.headers.has(header)) {
+       return
+     }
+     ctx.res.headers.set(header, value)

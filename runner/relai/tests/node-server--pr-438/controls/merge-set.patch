@@ -1,0 +1,11 @@
+--- a/src/serve-static.ts
++++ b/src/serve-static.ts
+@@ -240,6 +240,8 @@
+     }
+ 
+     await options.onFound?.(path, c)
++    // The native Response copied the headers, so bring over what onFound changed.
++    c.res.headers.forEach((value, key) => result.headers.set(key, value))
+     return result
+   }
+ }

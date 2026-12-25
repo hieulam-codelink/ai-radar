@@ -1,0 +1,13 @@
+diff --git a/src/serve-static.ts b/src/serve-static.ts
+index fb716ba..b33ea98 100644
+--- a/src/serve-static.ts
++++ b/src/serve-static.ts
+@@ -202,7 +202,7 @@ export const serveStatic = <E extends Env = any>(
+     }
+ 
+     const size = stats.size
+-    const range = c.req.header('range') || ''
++    const range = c.req.header("range") || "";
+     c.header('Last-Modified', stats.mtime.toUTCString())
+ 
+     if (c.req.method === 'HEAD') {

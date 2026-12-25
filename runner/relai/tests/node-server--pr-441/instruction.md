@@ -1,0 +1,1 @@
+When a client's connection breaks (it is reset) while my application is still handling its WebSocket upgrade request, `c.req.raw.signal` is never aborted, so the application keeps working for nobody. For normal requests it is aborted. Please abort it for upgrade requests too. Once the application has answered, the signal should not be aborted any more.

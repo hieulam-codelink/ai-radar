@@ -1,0 +1,13 @@
+diff --git a/src/response.ts b/src/response.ts
+index 8bf0d7d..315e28e 100644
+--- a/src/response.ts
++++ b/src/response.ts
+@@ -78,7 +78,7 @@ export class Response {
+       (body instanceof Blob && !body.type) ||
+       body instanceof Uint8Array
+     ) {
+-      ;(this as any)[cacheKey] = [init?.status || 200, body ?? null, headers || init?.headers]
++      ;(this as any)[cacheKey] = [200, body ?? null, headers || init?.headers]
+     }
+   }
+ 

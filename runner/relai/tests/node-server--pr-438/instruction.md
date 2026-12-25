@@ -1,0 +1,1 @@
+Headers that I set with `c.header()` in the `onFound` option of `serveStatic` are missing from the response when I call `app.request()`, or when the server runs with `overrideGlobalObjects: false`. With a default server they are sent. They should always be sent, and a `Content-Type` set in `onFound` should win over the default one.

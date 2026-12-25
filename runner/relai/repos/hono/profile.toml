@@ -1,0 +1,18 @@
+image = "node:24-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f"
+workspace = "/app"
+install = "npm install -g pnpm@12.6.0 && pnpm install --frozen-lockfile"
+test_globs = ["src/**/*.test.ts", "src/**/*.test.tsx"]
+replay = "node node_modules/vitest/vitest.mjs run --coverage.enabled=false {tests}"
+replay_globs = ["src/**/*.test.ts", "src/**/*.test.tsx"]
+install_files = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+
+known_failures = ["src/middleware/logger/index.test.ts > Time in seconds: it waits 1000 ms and fails when the timer measures 999 ms, in about 1 of 100 runs"]
+
+[env]
+CI = "1"
+
+[commands]
+test = { command = "node node_modules/vitest/vitest.mjs run --coverage.enabled=false --project main --project jsx-runtime-default --project jsx-runtime-dom --testNamePattern '^(?!.*Time in seconds)' src/", timeout_sec = 600 }
+typecheck = { command = "node node_modules/typescript/bin/tsc -p tsconfig.spec.json" }
+lint = { command = "node_modules/.bin/vp lint src" }
+format = { command = "node_modules/.bin/vp fmt --check \"src/**/*.{js,ts,tsx}\"" }

@@ -1,0 +1,47 @@
+diff --git a/src/websocket.ts b/src/websocket.ts
+index ba92037..b324fb7 100644
+--- a/src/websocket.ts
++++ b/src/websocket.ts
+@@ -152,7 +152,7 @@ const rejectUpgradeRequest = (socket: Duplex, status: number, responseHeaders?:
+   )
+ }
+ 
+-const createUpgradeRequest = (request: IncomingMessage): Request => {
++const createUpgradeRequest = (request: IncomingMessage, signal: AbortSignal): Request => {
+   const protocol = (request.socket as { encrypted?: boolean }).encrypted ? 'https' : 'http'
+   const incomingUrl = request.url ?? '/'
+   let url: string
+@@ -171,6 +171,7 @@ const createUpgradeRequest = (request: IncomingMessage): Request => {
+   }
+   const headers = newHeadersFromIncoming(request)
+   return new Request(url, {
++    signal,
+     headers,
+   })
+ }
+@@ -238,11 +239,15 @@ export const setupWebSocket = (options: {
+       [WAIT_FOR_WEBSOCKET_SYMBOL]: waitForWebSocket,
+     }
+ 
++    const controller = new AbortController()
++    const abort = () => controller.abort(new Error('Client disconnected'))
++    socket.once('close', abort)
++
+     let status = 400
+     let responseHeaders: Headers | undefined
+     try {
+       const response = (await fetchCallback(
+-        createUpgradeRequest(request),
++        createUpgradeRequest(request, controller.signal),
+         env as unknown as Parameters<FetchCallback>[1]
+       )) as Response
+       if (response instanceof Response) {
+@@ -254,6 +259,8 @@ export const setupWebSocket = (options: {
+         rejectUpgradeRequest(socket, error instanceof RequestError ? 400 : 500)
+       }
+       return
++    } finally {
++      socket.off('close', abort)
+     }
+ 
+     if (socket.destroyed) {

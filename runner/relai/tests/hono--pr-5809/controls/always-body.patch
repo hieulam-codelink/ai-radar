@@ -1,0 +1,21 @@
+--- a/src/client/fetch-result-please.ts
++++ b/src/client/fetch-result-please.ts
+@@ -25,7 +25,17 @@
+   const hasBody =
+     (_fetchRes.body || _fetchRes._bodyInit) && !nullBodyResponses.has(_fetchRes.status)
+ 
+-  if (hasBody) {
++  if (!_fetchRes.ok) {
++    const text = await _fetchRes.text()
++    _fetchRes._data = text
++    if (detectResponseType(_fetchRes) === 'json') {
++      try {
++        _fetchRes._data = JSON.parse(text)
++      } catch {
++        // keep the text
++      }
++    }
++  } else if (hasBody) {
+     const responseType = detectResponseType(_fetchRes)
+     _fetchRes._data = await _fetchRes[responseType]()
+   }

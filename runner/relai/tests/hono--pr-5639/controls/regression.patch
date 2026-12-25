@@ -1,0 +1,13 @@
+diff --git a/src/utils/jwt/jwt.ts b/src/utils/jwt/jwt.ts
+index d73dfe12..90920969 100644
+--- a/src/utils/jwt/jwt.ts
++++ b/src/utils/jwt/jwt.ts
+@@ -58,7 +58,7 @@ export function isTokenHeader(obj: unknown, typ?: string | string[]): obj is Tok
+         ? !('typ' in objWithAlg) || isTyp(objWithAlg.typ, 'JWT')
+         : isTyp(objWithAlg.typ, typ)) &&
+       // no extension is implemented, so any `crit` must be rejected (RFC 7515 4.1.11)
+-      !('crit' in objWithAlg)
++      true
+     )
+   }
+   return false

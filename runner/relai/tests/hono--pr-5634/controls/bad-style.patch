@@ -1,0 +1,13 @@
+diff --git a/src/middleware/secure-headers/secure-headers.ts b/src/middleware/secure-headers/secure-headers.ts
+index 1962462d..6260fc64 100644
+--- a/src/middleware/secure-headers/secure-headers.ts
++++ b/src/middleware/secure-headers/secure-headers.ts
+@@ -232,7 +232,7 @@ export const secureHeaders = (customOptions?: SecureHeadersOptions): MiddlewareH
+     setHeaders(ctx, headersToSetForReq, options.overwrite !== false)
+ 
+     if (options?.removePoweredBy) {
+-      ctx.res.headers.delete('X-Powered-By')
++      ctx.res.headers.delete("X-Powered-By");
+     }
+   }
+ }

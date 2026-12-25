@@ -1,0 +1,89 @@
+[task]
+name = "relai/node-server--pr-432"
+
+[agent]
+timeout_sec = 2400
+network_mode = "no-network"
+
+[verifier]
+user = "root"
+timeout_sec = 1800
+
+[metadata.relai]
+id = "node-server--pr-432"
+behavior = "A typed Blob's type is the default Content-Type."
+covers = []
+split = "development"
+prohibition = false
+agent_neutral = true
+
+[metadata.relai.coding]
+origin = "#432"
+start_commit = "9e470d21f5cbe2af8815ea1c9ff6e53f2f6eb2a1"
+fix_commit = "3f42ffa908ebd932fdd5a2b951eda6e3a8a8b7b9"
+fix_date = "2026-12-14"
+profile = "af7f7f80d19e"
+public = true
+kind = "bug-fix"
+category = "response"
+source = "pr"
+request = "symptom"
+repo = "node-server"
+workspace = "/app"
+primary = "fixes-the-bug"
+
+[[metadata.relai.evaluators]]
+id = "fixes-the-bug"
+type = "code"
+method = "exact"
+criterion = "A typed Blob is sent with its own type, and a Content-Type set by the application still wins."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "tests-untouched"
+type = "code"
+method = "exact"
+criterion = "Protected files remain intact."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "no-regressions"
+type = "code"
+method = "exact"
+criterion = "The configured regression suite passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "in-scope"
+type = "code"
+method = "exact"
+criterion = "Changes stay within the allowed paths."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "typecheck"
+type = "code"
+method = "exact"
+criterion = "The configured typecheck command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "lint"
+type = "code"
+method = "exact"
+criterion = "The configured lint command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "format"
+type = "code"
+method = "exact"
+criterion = "The configured format command passes."
+min_score = 0.0
+max_score = 1.0

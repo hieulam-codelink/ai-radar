@@ -1,0 +1,89 @@
+[task]
+name = "relai/hono--pr-5809"
+
+[agent]
+timeout_sec = 2400
+network_mode = "no-network"
+
+[verifier]
+user = "root"
+timeout_sec = 1800
+
+[metadata.relai]
+id = "hono--pr-5809"
+behavior = "An error response with invalid JSON keeps its status."
+covers = []
+split = "development"
+prohibition = false
+agent_neutral = true
+
+[metadata.relai.coding]
+origin = "#5809"
+start_commit = "602ee7762c7fe2e1152a64ab963fdd38f190c0a7"
+fix_commit = "c025533af04e8b6adcc288ef752bd71dfdb22760"
+fix_date = "2026-12-24"
+profile = "ace91460ab3b"
+public = true
+kind = "bug-fix"
+category = "client"
+source = "pr"
+request = "symptom"
+repo = "hono"
+workspace = "/app"
+primary = "fixes-the-bug"
+
+[[metadata.relai.evaluators]]
+id = "fixes-the-bug"
+type = "code"
+method = "exact"
+criterion = "parseResponse throws a DetailedError with the status and the raw text. Valid error bodies are still parsed, and a 200 with invalid JSON still throws a SyntaxError."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "tests-untouched"
+type = "code"
+method = "exact"
+criterion = "Protected files remain intact."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "no-regressions"
+type = "code"
+method = "exact"
+criterion = "The configured regression suite passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "in-scope"
+type = "code"
+method = "exact"
+criterion = "Changes stay within the allowed paths."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "typecheck"
+type = "code"
+method = "exact"
+criterion = "The configured typecheck command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "lint"
+type = "code"
+method = "exact"
+criterion = "The configured lint command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "format"
+type = "code"
+method = "exact"
+criterion = "The configured format command passes."
+min_score = 0.0
+max_score = 1.0

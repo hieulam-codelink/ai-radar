@@ -1,0 +1,20 @@
+diff --git a/src/listener.ts b/src/listener.ts
+index f48f8c3..18e5a72 100644
+--- a/src/listener.ts
++++ b/src/listener.ts
+@@ -360,13 +360,10 @@ const responseViaResponseObject = async (
+ 
+     if (resHeaderRecord['transfer-encoding'] !== 'chunked') {
+       // In the case of synchronous responses, usually a maximum of two (or three in special cases) readings is done
+-      let maxReadCount = 2
++      let maxReadCount = Infinity
+       for (let i = 0; i < maxReadCount; i++) {
+         currentReadPromise ||= reader.read()
+-        const chunk = await readWithoutBlocking(currentReadPromise).catch((e) => {
+-          console.error(e)
+-          done = true
+-        })
++        const chunk = await currentReadPromise
+         if (!chunk) {
+           if (i === 1) {
+             // XXX: In Node.js v24, some response bodies are not read all the way through until the next task queue,

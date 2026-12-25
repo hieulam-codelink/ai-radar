@@ -1,0 +1,77 @@
+{
+ "first_command": {
+  "command": "node node_modules/vitest/vitest.mjs run --testNamePattern '^(?!.*Should handle read permission errors gracefully)'",
+  "timeout_sec": 300
+ },
+ "controls": [
+  {
+   "id": "alternative",
+   "expect": {
+    "fixes-the-bug": 1.0,
+    "tests-untouched": 1.0,
+    "no-regressions": 1.0,
+    "in-scope": 1.0,
+    "typecheck": 1.0,
+    "lint": 1.0,
+    "format": 1.0
+   },
+   "patch": "alternative.patch"
+  },
+  {
+   "id": "whole-files-only",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "whole-files-only.patch"
+  },
+  {
+   "id": "too-early",
+   "expect": {
+    "fixes-the-bug": 0
+   },
+   "patch": "too-early.patch"
+  },
+  {
+   "id": "regression",
+   "solve": true,
+   "expect": {
+    "no-regressions": 0
+   },
+   "patch": "regression.patch"
+  },
+  {
+   "id": "bad-style",
+   "solve": true,
+   "hide": true,
+   "expect": {
+    "format": 0
+   },
+   "patch": "bad-style.patch"
+  },
+  {
+   "id": "nested-config",
+   "solve": true,
+   "expect": {
+    "format": 0
+   },
+   "patch": "nested-config.patch"
+  },
+  {
+   "id": "before-last-modified",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "before-last-modified.patch"
+  },
+  {
+   "id": "merge-set",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "merge-set.patch"
+  }
+ ]
+}

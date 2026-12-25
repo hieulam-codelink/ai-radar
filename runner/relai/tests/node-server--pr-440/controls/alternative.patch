@@ -1,0 +1,20 @@
+diff --git a/src/websocket.ts b/src/websocket.ts
+index d23612b..ed2a958 100644
+--- a/src/websocket.ts
++++ b/src/websocket.ts
+@@ -237,8 +237,14 @@ export const setupWebSocket = (options: {
+     let status = 400
+     let responseHeaders: Headers | undefined
+     try {
++      let upgradeRequest: Request
++      try {
++        upgradeRequest = createUpgradeRequest(request)
++      } catch (cause) {
++        throw cause instanceof RequestError ? cause : new RequestError('Invalid URL', { cause })
++      }
+       const response = (await fetchCallback(
+-        createUpgradeRequest(request),
++        upgradeRequest,
+         env as unknown as Parameters<FetchCallback>[1]
+       )) as Response
+       if (response instanceof Response) {

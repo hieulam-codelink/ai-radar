@@ -1,0 +1,89 @@
+[task]
+name = "relai/hono--pr-5634"
+
+[agent]
+timeout_sec = 2400
+network_mode = "no-network"
+
+[verifier]
+user = "root"
+timeout_sec = 1800
+
+[metadata.relai]
+id = "hono--pr-5634"
+behavior = "secureHeaders has an overwrite option."
+covers = []
+split = "development"
+prohibition = false
+agent_neutral = true
+
+[metadata.relai.coding]
+origin = "#5634"
+start_commit = "ab74a8dd94e35784a2a456a47f35e8bbd61f9ab9"
+fix_commit = "0e24cf650659915629e8b3c401a4799dc89604b3"
+fix_date = "2026-11-16"
+profile = "ace91460ab3b"
+public = true
+kind = "feature"
+category = "middleware"
+source = "pr"
+request = "symptom"
+repo = "hono"
+workspace = "/app"
+primary = "fixes-the-bug"
+
+[[metadata.relai.evaluators]]
+id = "fixes-the-bug"
+type = "code"
+method = "exact"
+criterion = "With overwrite: false, headers already on the response are kept and missing ones are added. Without it, they are replaced as before."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "tests-untouched"
+type = "code"
+method = "exact"
+criterion = "Protected files remain intact."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "no-regressions"
+type = "code"
+method = "exact"
+criterion = "The configured regression suite passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "in-scope"
+type = "code"
+method = "exact"
+criterion = "Changes stay within the allowed paths."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "typecheck"
+type = "code"
+method = "exact"
+criterion = "The configured typecheck command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "lint"
+type = "code"
+method = "exact"
+criterion = "The configured lint command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "format"
+type = "code"
+method = "exact"
+criterion = "The configured format command passes."
+min_score = 0.0
+max_score = 1.0

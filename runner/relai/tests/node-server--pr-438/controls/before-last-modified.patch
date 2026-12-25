@@ -1,0 +1,19 @@
+--- a/src/serve-static.ts
++++ b/src/serve-static.ts
+@@ -201,6 +201,8 @@
+       }
+     }
+ 
++    await options.onFound?.(path, c)
++
+     let result
+     const size = stats.size
+     const range = c.req.header('range') || ''
+@@ -239,7 +241,6 @@
+       }
+     }
+ 
+-    await options.onFound?.(path, c)
+     return result
+   }
+ }

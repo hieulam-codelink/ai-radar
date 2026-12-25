@@ -1,0 +1,1 @@
+When an error response says that it is JSON but its body is not, for example an HTML 502 page from a proxy, `parseResponse()` throws a `SyntaxError` and the status is lost. It should throw the usual `DetailedError` with the status, and put the text of the body in `detail.data`. A successful response with invalid JSON should still fail as it does now.

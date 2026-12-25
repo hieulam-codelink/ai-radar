@@ -1,0 +1,15 @@
+--- a/src/jsx/dom/render.ts
++++ b/src/jsx/dom/render.ts
+@@ -644,6 +644,12 @@
+         if (!isNodeString(child) && !child.s) {
+           build(context, child)
+           delete child.f
++          // The child has just been rendered with its latest state, so its own pending update is not needed.
++          const pending = updateMap.get(child)
++          if (pending) {
++            updateMap.delete(child)
++            pending[0](child)
++          }
+         }
+         vChildren.push(child)
+ 

@@ -1,0 +1,23 @@
+name: ai-radar
+
+services:
+  web:
+    build: ./web
+    ports: ["127.0.0.1:8080:80"] # this computer only
+    depends_on:
+      api: { condition: service_healthy }
+    restart: unless-stopped
+
+  # The API also collects on schedule. A time missed while the computer slept runs once it wakes.
+  api:
+    build: ./server
+    environment:
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+      COLLECT_AT: ${COLLECT_AT:-08:00,13:00,18:00}
+      BACKUP_DIR: /backups
+      SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+    volumes: ["radar-data:/data", "./backups:/backups"]
+    restart: unless-stopped
+
+volumes:
+  radar-data:

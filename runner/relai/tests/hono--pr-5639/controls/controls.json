@@ -1,0 +1,70 @@
+{
+ "first_command": {
+  "command": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false --project main --project jsx-runtime-default --project jsx-runtime-dom --testNamePattern '^(?!.*Time in seconds)' src/",
+  "timeout_sec": 600
+ },
+ "controls": [
+  {
+   "id": "alternative",
+   "expect": {
+    "fixes-the-bug": 1.0,
+    "tests-untouched": 1.0,
+    "no-regressions": 1.0,
+    "in-scope": 1.0,
+    "typecheck": 1.0,
+    "lint": 1.0,
+    "format": 1.0
+   },
+   "patch": "alternative.patch"
+  },
+  {
+   "id": "verify-only",
+   "solve": true,
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "verify-only.patch"
+  },
+  {
+   "id": "missing-typ-accepted",
+   "solve": true,
+   "expect": {
+    "fixes-the-bug": 0
+   },
+   "patch": "missing-typ-accepted.patch"
+  },
+  {
+   "id": "exact-text",
+   "solve": true,
+   "expect": {
+    "fixes-the-bug": 0
+   },
+   "patch": "exact-text.patch"
+  },
+  {
+   "id": "regression",
+   "solve": true,
+   "expect": {
+    "no-regressions": 0
+   },
+   "patch": "regression.patch"
+  },
+  {
+   "id": "skips-crit",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "skips-crit.patch"
+  },
+  {
+   "id": "last-part",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "last-part.patch"
+  }
+ ]
+}

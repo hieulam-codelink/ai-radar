@@ -1,0 +1,12 @@
+--- a/src/jsx/components.ts
++++ b/src/jsx/components.ts
+@@ -13,7 +13,8 @@
+ 
+ export const childrenToString = async (children: Child[]): Promise<HtmlEscapedString[]> => {
+   try {
+-    return children.flat().map(resolveChildEarly) as HtmlEscapedString[]
++    const strings = await Promise.all(children.flat().map(resolveChildEarly))
++    return [raw(strings.join(''))]
+   } catch (e) {
+     if (e instanceof Promise) {
+       // Capture before `await`: on the fallback path the render context is

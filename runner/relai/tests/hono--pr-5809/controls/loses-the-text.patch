@@ -1,0 +1,17 @@
+diff --git a/src/client/fetch-result-please.ts b/src/client/fetch-result-please.ts
+index ecd10c45..09ab09d1 100644
+--- a/src/client/fetch-result-please.ts
++++ b/src/client/fetch-result-please.ts
+@@ -27,7 +27,11 @@ export async function fetchRP(fetchRes: Response | Promise<Response>): Promise<a
+ 
+   if (hasBody) {
+     const responseType = detectResponseType(_fetchRes)
+-    _fetchRes._data = await _fetchRes[responseType]()
++    _fetchRes._data = await _fetchRes[responseType]().catch((e) => {
++      if (_fetchRes.ok) {
++        throw e
++      }
++    })
+   }
+ 
+   if (!_fetchRes.ok) {

@@ -1,0 +1,13 @@
+diff --git a/src/websocket.ts b/src/websocket.ts
+index d23612b..064ad18 100644
+--- a/src/websocket.ts
++++ b/src/websocket.ts
+@@ -247,7 +247,7 @@ export const setupWebSocket = (options: {
+       }
+     } catch (error) {
+       if (server.listenerCount('upgrade') === 1) {
+-        rejectUpgradeRequest(socket, error instanceof RequestError ? 400 : 500)
++        rejectUpgradeRequest(socket, 400)
+       }
+       return
+     }

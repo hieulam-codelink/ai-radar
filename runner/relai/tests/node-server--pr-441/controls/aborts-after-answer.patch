@@ -1,0 +1,15 @@
+diff --git a/src/websocket.ts b/src/websocket.ts
+index 60eb26a..c692dbc 100644
+--- a/src/websocket.ts
++++ b/src/websocket.ts
+@@ -233,9 +233,7 @@ export const setupWebSocket = (options: {
+     let handled = false
+     const reclaimWaiterOnClose = () => {
+       rejectWaiter(request)
+-      if (!handled) {
+-        abortController.abort()
+-      }
++      abortController.abort()
+     }
+     socket.once('close', reclaimWaiterOnClose)
+ 

@@ -1,0 +1,13 @@
+diff --git a/src/serve-static.ts b/src/serve-static.ts
+index fb716ba..e323b14 100644
+--- a/src/serve-static.ts
++++ b/src/serve-static.ts
+@@ -228,7 +228,7 @@ export const serveStatic = <E extends Env = any>(
+ 
+       if (!resolvedRange) {
+         c.header('Content-Range', `bytes */${size}`)
+-        c.status(416)
++        c.status(200)
+         await options.onFound?.(path, c)
+         return c.body(null)
+       } else {

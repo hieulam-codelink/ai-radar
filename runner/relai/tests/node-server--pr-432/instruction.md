@@ -1,0 +1,1 @@
+Returning a Blob that has a type sends the wrong Content-Type. For example `new Response(new Blob([data], { type: 'image/png' }))` arrives as `text/plain; charset=UTF-8`. It should use the Blob's own type, like the standard `Response` does. If I set a Content-Type myself, that one should still be used.

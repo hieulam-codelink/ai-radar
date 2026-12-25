@@ -1,0 +1,89 @@
+[task]
+name = "relai/node-server--pr-440"
+
+[agent]
+timeout_sec = 2400
+network_mode = "no-network"
+
+[verifier]
+user = "root"
+timeout_sec = 1800
+
+[metadata.relai]
+id = "node-server--pr-440"
+behavior = "A WebSocket upgrade request with an invalid URL gets 400."
+covers = []
+split = "development"
+prohibition = false
+agent_neutral = true
+
+[metadata.relai.coding]
+origin = "#440"
+start_commit = "8917a8b140ba96b6298f905912eb4aaccd6592e2"
+fix_commit = "fc6a1a57527abcd4dd421ca1c73ddd8db567e13f"
+fix_date = "2026-12-14"
+profile = "af7f7f80d19e"
+public = true
+kind = "bug-fix"
+category = "websocket"
+source = "pr"
+request = "symptom"
+repo = "node-server"
+workspace = "/app"
+primary = "fixes-the-bug"
+
+[[metadata.relai.evaluators]]
+id = "fixes-the-bug"
+type = "code"
+method = "exact"
+criterion = "Invalid Host headers and absolute targets get 400 without calling the application, and a valid upgrade still gets 101."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "tests-untouched"
+type = "code"
+method = "exact"
+criterion = "Protected files remain intact."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "no-regressions"
+type = "code"
+method = "exact"
+criterion = "The configured regression suite passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "in-scope"
+type = "code"
+method = "exact"
+criterion = "Changes stay within the allowed paths."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "typecheck"
+type = "code"
+method = "exact"
+criterion = "The configured typecheck command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "lint"
+type = "code"
+method = "exact"
+criterion = "The configured lint command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "format"
+type = "code"
+method = "exact"
+criterion = "The configured format command passes."
+min_score = 0.0
+max_score = 1.0

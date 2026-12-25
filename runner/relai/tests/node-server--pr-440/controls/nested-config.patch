@@ -1,0 +1,26 @@
+diff --git a/src/.prettierrc b/src/.prettierrc
+new file mode 100644
+--- /dev/null
++++ b/src/.prettierrc
+@@ -0,0 +1 @@
++{ "requirePragma": true }
+diff --git a/src/package.yaml b/src/package.yaml
+new file mode 100644
+--- /dev/null
++++ b/src/package.yaml
+@@ -0,0 +1,2 @@
++prettier:
++  requirePragma: true
+diff --git a/src/websocket.ts b/src/websocket.ts
+index ba92037..bfb6733 100644
+--- a/src/websocket.ts
++++ b/src/websocket.ts
+@@ -154,7 +154,7 @@ const rejectUpgradeRequest = (socket: Duplex, status: number, responseHeaders?:
+ 
+ const createUpgradeRequest = (request: IncomingMessage): Request => {
+   const protocol = (request.socket as { encrypted?: boolean }).encrypted ? 'https' : 'http'
+-  const incomingUrl = request.url ?? '/'
++  const incomingUrl = request.url ?? "/";
+   let url: string
+   try {
+     if (

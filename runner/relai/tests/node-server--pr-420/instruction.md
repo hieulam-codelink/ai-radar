@@ -1,0 +1,1 @@
+With `overrideGlobalObjects: false`, when the body stream of a response fails right at the start, the client still gets a complete 200, with an empty or cut-off body. It looks like a success. Nothing has been sent at that point, so the client should get a 500.

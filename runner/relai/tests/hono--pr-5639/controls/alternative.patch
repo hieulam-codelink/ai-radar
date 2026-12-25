@@ -1,0 +1,68 @@
+diff --git a/src/utils/jwt/jwt.ts b/src/utils/jwt/jwt.ts
+index 5c4db043..7a267a11 100644
+--- a/src/utils/jwt/jwt.ts
++++ b/src/utils/jwt/jwt.ts
+@@ -37,17 +37,25 @@ const decodeJwtPart = (part: string): TokenHeader | JWTPayload | undefined =>
+ 
+ export interface TokenHeader {
+   alg: SignatureAlgorithm
+-  typ?: 'JWT'
++  typ?: string
+   kid?: string
+ }
+ 
+-export function isTokenHeader(obj: unknown): obj is TokenHeader {
++const mediaType = (value: unknown): string | undefined =>
++  typeof value === 'string' ? value.toLowerCase().replace(/^application\//, '') : undefined
++
++export function isTokenHeader(
++  obj: unknown,
++  options: { typ?: string | string[] } = {}
++): obj is TokenHeader {
+   if (typeof obj === 'object' && obj !== null) {
+     const objWithAlg = obj as { [key: string]: unknown }
+     return (
+       'alg' in objWithAlg &&
+       Object.values(AlgorithmTypes).includes(objWithAlg.alg as AlgorithmTypes) &&
+-      (!('typ' in objWithAlg) || objWithAlg.typ === 'JWT') &&
++      ((options.typ === undefined && !('typ' in objWithAlg)) ||
++        (typeof objWithAlg.typ === 'string' &&
++          [options.typ ?? 'JWT'].flat().map(mediaType).includes(mediaType(objWithAlg.typ)))) &&
+       // no extension is implemented, so any `crit` must be rejected (RFC 7515 4.1.11)
+       !('crit' in objWithAlg)
+     )
+@@ -88,6 +96,8 @@ export type VerifyOptions = {
+   iat?: boolean
+   /** Acceptable audience(s) for the token */
+   aud?: string | string[] | RegExp
++  /** The accepted `typ` header(s) */
++  typ?: string | string[]
+ }
+ 
+ export type VerifyOptionsWithAlg = {
+@@ -111,6 +121,7 @@ export const verify = async (
+     exp = true,
+     iat = true,
+     aud,
++    typ,
+   } = typeof algOrOptions === 'string' ? { alg: algOrOptions } : algOrOptions
+ 
+   if (!alg) {
+@@ -123,7 +134,7 @@ export const verify = async (
+   }
+ 
+   const { header, payload } = decode(token)
+-  if (!isTokenHeader(header)) {
++  if (!isTokenHeader(header, { typ })) {
+     throw new JwtHeaderInvalid(header)
+   }
+   if (header.alg !== alg) {
+@@ -215,7 +226,7 @@ export const verifyWithJwks = async (
+ 
+   const header = decodeHeader(token)
+ 
+-  if (!isTokenHeader(header)) {
++  if (!isTokenHeader(header, { typ: verifyOpts.typ })) {
+     throw new JwtHeaderInvalid(header)
+   }
+   if (!header.kid) {

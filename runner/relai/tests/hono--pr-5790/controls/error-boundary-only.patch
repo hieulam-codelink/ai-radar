@@ -1,0 +1,13 @@
+diff --git a/src/jsx/components.ts b/src/jsx/components.ts
+index 2dceed16..4aee9a91 100644
+--- a/src/jsx/components.ts
++++ b/src/jsx/components.ts
+@@ -117,7 +117,7 @@ export const ErrorBoundary: FC<
+     if (e instanceof Promise) {
+       resArray = [
+         e
+-          .then(() => resume(() => childrenToString(children as Child[])))
++          .then(async () => Promise.all(await resume(() => childrenToString(children as Child[]))))
+           .catch((e) => renderFallback(e)),
+       ] as Promise<HtmlEscapedString[]>[]
+     } else {

@@ -1,0 +1,14 @@
+diff --git a/src/jsx/dom/render.ts b/src/jsx/dom/render.ts
+index 1dd2bec3..d993089e 100644
+--- a/src/jsx/dom/render.ts
++++ b/src/jsx/dom/render.ts
+@@ -655,6 +655,9 @@ export const build = (context: Context, node: NodeObject, children?: Child[]): v
+         prevNode = child
+       }
+     }
++    if (prevNode && !isNodeString(prevNode) && !prevNode.s) {
++      prevNode.nN = node.nN
++    }
+     oldVChildren = oldChildrenByKey ? [...oldChildrenByKey.values()] : oldVChildren
+     node.vR = buildWithPreviousChildren ? [...node.vC, ...(oldVChildren || [])] : oldVChildren || []
+     node.vC = vChildren

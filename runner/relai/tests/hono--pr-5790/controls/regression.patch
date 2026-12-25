@@ -1,0 +1,13 @@
+diff --git a/src/jsx/components.ts b/src/jsx/components.ts
+index 25a79cb4..a9ffc002 100644
+--- a/src/jsx/components.ts
++++ b/src/jsx/components.ts
+@@ -29,7 +29,7 @@ export const childrenToString = async (children: Child[]): Promise<HtmlEscapedSt
+ 
+ const resolveChildEarly = (child: Child): HtmlEscapedString | Promise<HtmlEscapedString> => {
+   if (child == null || typeof child === 'boolean') {
+-    return '' as HtmlEscapedString
++    return ' ' as HtmlEscapedString
+   } else if (typeof child === 'string' || Array.isArray(child)) {
+     return renderChildren([child])
+   } else if (isUntrustedObject(child)) {

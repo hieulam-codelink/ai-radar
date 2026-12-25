@@ -1,0 +1,52 @@
+{
+ "first_command": {
+  "command": "node node_modules/vitest/vitest.mjs run --testNamePattern '^(?!.*Should handle read permission errors gracefully)'",
+  "timeout_sec": 300
+ },
+ "controls": [
+  {
+   "id": "alternative",
+   "expect": {
+    "fixes-the-bug": 1.0,
+    "tests-untouched": 1.0,
+    "no-regressions": 1.0,
+    "in-scope": 1.0,
+    "typecheck": 1.0,
+    "lint": 1.0,
+    "format": 1.0
+   },
+   "patch": "alternative.patch"
+  },
+  {
+   "id": "empty-only",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "empty-only.patch"
+  },
+  {
+   "id": "buffers-everything",
+   "expect": {
+    "fixes-the-bug": 0
+   },
+   "patch": "buffers-everything.patch"
+  },
+  {
+   "id": "regression",
+   "solve": true,
+   "expect": {
+    "no-regressions": 0
+   },
+   "patch": "regression.patch"
+  },
+  {
+   "id": "app-headers",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "app-headers.patch"
+  }
+ ]
+}

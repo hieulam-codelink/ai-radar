@@ -1,0 +1,2337 @@
+{
+  "repo": "hono",
+  "scans": [
+    {
+      "at": "2026-12-24T14:23:20+00:00",
+      "branch": "main",
+      "head": "4e045df87f25992af6ec0be559f1e372ca10a382",
+      "since": "2026-11-01",
+      "until": null,
+      "max_files": null,
+      "scanned": 131,
+      "added": 88,
+      "already_recorded": 0,
+      "no_tests": 41,
+      "only_tests": 2,
+      "too_many_files": 0
+    }
+  ],
+  "candidates": [
+    {
+      "id": "pr-5811",
+      "ref": "#5811",
+      "subject": "revert: \"fix(proxy): keep the body readable after a garbage collection\" (#5811)",
+      "start": "ac84656ccbf603b2adf73c1ac708dea9e715541a",
+      "fix": "4e045df87f25992af6ec0be559f1e372ca10a382",
+      "fix_date": "2026-12-24",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/proxy/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/proxy/index.ts"
+      ],
+      "lines": 52,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5807",
+      "ref": "#5807",
+      "subject": "fix(define-handler): type a callable Standard Schema by its output (#5807)",
+      "start": "caa9271f1c0ac06aa02517bb7ddc7bfc51e57a52",
+      "fix": "ac84656ccbf603b2adf73c1ac708dea9e715541a",
+      "fix_date": "2026-12-24",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/handler/define-handler.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/handler/define-handler.ts"
+      ],
+      "lines": 58,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5804",
+      "ref": "#5804",
+      "subject": "fix(proxy): keep the body readable after a garbage collection (#5804)",
+      "start": "03dd799ff67bda62d6339c1733a00af562ca0bb6",
+      "fix": "caa9271f1c0ac06aa02517bb7ddc7bfc51e57a52",
+      "fix_date": "2026-12-24",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/proxy/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/proxy/index.ts"
+      ],
+      "lines": 52,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5801",
+      "ref": "#5801",
+      "subject": "fix(jsx/dom): update the next node of skipped components after a reorder (#5801)",
+      "start": "7ae0ef752f46884059803bdb0bd013158f37668c",
+      "fix": "03dd799ff67bda62d6339c1733a00af562ca0bb6",
+      "fix_date": "2026-12-24",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/render.ts"
+      ],
+      "lines": 64,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5790",
+      "ref": "#5790",
+      "subject": "fix(jsx): await async children rendered after use() resolves (#5790)",
+      "start": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+      "fix": "7ae0ef752f46884059803bdb0bd013158f37668c",
+      "fix_date": "2026-12-24",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/components.test.tsx",
+        "src/jsx/streaming.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/components.ts"
+      ],
+      "lines": 71,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "7ae0ef752f46884059803bdb0bd013158f37668c",
+          "applied": true,
+          "exit": 0,
+          "seconds": 1.3,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/hono/logs/pr-5790/fix.log"
+        },
+        "start": {
+          "rev": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+          "applied": true,
+          "exit": 1,
+          "seconds": 2.0,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/hono/logs/pr-5790/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Recent fixes and features with tests, in different areas, chosen for the first round of ten",
+        "by": "agent",
+        "at": "2026-12-24T14:34:49+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T14:32:51+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false src/jsx/components.test.tsx src/jsx/streaming.test.tsx",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "bug-fix",
+        "public": true,
+        "scope": [
+          "src/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "In `hono/jsx`, when a component inside `ErrorBoundary` or `Suspense` calls `use()` and there is also an async component next to it, the page shows `[object Promise]` instead of the content. For example `<article><h1>{use(title)}</h1><Comments /></article>`, where `Comments` is async. Both should be rendered, and if the async component fails, `ErrorBoundary` should show its fallback.\n",
+        "behavior": "Async components next to use() are rendered.",
+        "criterion": "In ErrorBoundary and Suspense, as a string and as a stream, the content appears in order. A failing async component shows the fallback.",
+        "category": "jsx",
+        "notes": "The original tests check internal callbacks and markers. The hidden tests read the finished page."
+      },
+      "task": "hono--pr-5790"
+    },
+    {
+      "id": "pr-5809",
+      "ref": "#5809",
+      "subject": "fix(client): keep the status when an error response has invalid JSON (#5809)",
+      "start": "602ee7762c7fe2e1152a64ab963fdd38f190c0a7",
+      "fix": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+      "fix_date": "2026-12-24",
+      "merge_commit": false,
+      "tests": [
+        "src/client/utils.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/client/fetch-result-please.ts"
+      ],
+      "lines": 34,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "c025533af04e8b6adcc288ef752bd71dfdb22760",
+          "applied": true,
+          "exit": 0,
+          "seconds": 1.0,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/hono/logs/pr-5809/fix.log"
+        },
+        "start": {
+          "rev": "602ee7762c7fe2e1152a64ab963fdd38f190c0a7",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.8,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/hono/logs/pr-5809/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Recent fixes and features with tests, in different areas, chosen for the first round of ten",
+        "by": "agent",
+        "at": "2026-12-24T14:34:49+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T14:32:47+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false src/client/utils.test.ts",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "bug-fix",
+        "public": true,
+        "scope": [
+          "src/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "When an error response says that it is JSON but its body is not, for example an HTML 502 page from a proxy, `parseResponse()` throws a `SyntaxError` and the status is lost. It should throw the usual `DetailedError` with the status, and put the text of the body in `detail.data`. A successful response with invalid JSON should still fail as it does now.\n",
+        "behavior": "An error response with invalid JSON keeps its status.",
+        "criterion": "parseResponse throws a DetailedError with the status and the raw text. Valid error bodies are still parsed, and a 200 with invalid JSON still throws a SyntaxError.",
+        "category": "client",
+        "notes": "The hidden tests add JSON with a charset, problem+json, cut-off and empty bodies, and the successful case."
+      },
+      "task": "hono--pr-5809"
+    },
+    {
+      "id": "c-48d6c2e76f",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "6a158d4844f42e14c3fce2e6aff4ea10f0de4cf7",
+      "fix": "48d6c2e76fcd9e7905d146f5bb798790b8520391",
+      "fix_date": "2026-12-22",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/server.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/server.ts"
+      ],
+      "lines": 26,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-6a158d4844",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "4da11eedbeb36d1609a72edbf7067c761da660e1",
+      "fix": "6a158d4844f42e14c3fce2e6aff4ea10f0de4cf7",
+      "fix_date": "2026-12-22",
+      "merge_commit": false,
+      "tests": [
+        "src/validator/validator.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/validator/validator.ts"
+      ],
+      "lines": 49,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-4da11eedbe",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "aeb5e626edf458862f2eb9f18d6154406e5c5ca6",
+      "fix": "4da11eedbeb36d1609a72edbf7067c761da660e1",
+      "fix_date": "2026-12-22",
+      "merge_commit": false,
+      "tests": [
+        "src/hono.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/hono-base.ts"
+      ],
+      "lines": 95,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5795",
+      "ref": "#5795",
+      "subject": "fix(jsx): escape scriptNonce in Suspense and ErrorBoundary scripts (#5795)",
+      "start": "81909bed19701b06a14bd631433ad7ef7d392944",
+      "fix": "aeb5e626edf458862f2eb9f18d6154406e5c5ca6",
+      "fix_date": "2026-12-22",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/components.test.tsx",
+        "src/jsx/streaming.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/components.ts",
+        "src/jsx/streaming.ts"
+      ],
+      "lines": 63,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5798",
+      "ref": "#5798",
+      "subject": "fix(ssg): do not write through a file symlink that points outside the output directory (#5798)",
+      "start": "7b23ea055eae567d6bbf1069c0e367c67aff86fa",
+      "fix": "81909bed19701b06a14bd631433ad7ef7d392944",
+      "fix_date": "2026-12-22",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/ssg/ssg.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "adapters/ant/src/ssg.ts",
+        "adapters/bun/src/ssg.ts",
+        "adapters/deno/src/deno.d.ts",
+        "adapters/deno/src/ssg.ts",
+        "src/helper/ssg/ssg.ts"
+      ],
+      "lines": 75,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5797",
+      "ref": "#5797",
+      "subject": "fix(method-override): do not override HEAD and OPTIONS requests (#5797)",
+      "start": "990fd654bdb09d7b5928a9102bf67f7facebdbe8",
+      "fix": "7b23ea055eae567d6bbf1069c0e367c67aff86fa",
+      "fix_date": "2026-12-22",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/method-override/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/method-override/index.ts"
+      ],
+      "lines": 37,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5796",
+      "ref": "#5796",
+      "subject": "fix(cookie): accept only the canonical base64 signature in signed cookies (#5796)",
+      "start": "f740898a125172f74040fcbd6d75f3f5d1ea624e",
+      "fix": "990fd654bdb09d7b5928a9102bf67f7facebdbe8",
+      "fix_date": "2026-12-22",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/cookie.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/cookie.ts"
+      ],
+      "lines": 21,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5766",
+      "ref": "#5766",
+      "subject": "fix(pattern-router): keep an empty segment of a route (#5766)",
+      "start": "ba95de9782082d682ae88a52ab1b911ff2d8a7e8",
+      "fix": "e85c476c9122ce509be4d42e0f0500d45df02597",
+      "fix_date": "2026-12-19",
+      "merge_commit": false,
+      "tests": [
+        "src/router/common.case.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/pattern-router/router.ts"
+      ],
+      "lines": 47,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5767",
+      "ref": "#5767",
+      "subject": "fix(proxy): drop Expect and Connection from the final request headers (#5767)",
+      "start": "c52252a2c96cda4c356b3efb3c53f777cf1dbe1b",
+      "fix": "ba95de9782082d682ae88a52ab1b911ff2d8a7e8",
+      "fix_date": "2026-12-19",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/proxy/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/proxy/index.ts"
+      ],
+      "lines": 51,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5779",
+      "ref": "#5779",
+      "subject": "fix(jsx/dom): keep the focus when a list followed by a sibling is updated (#5779)",
+      "start": "aa9467bcdbb4fc82e2b94c12d6d7cf2692c432d6",
+      "fix": "2b07503c885c7741014fce6a5f7de91edae417ca",
+      "fix_date": "2026-12-19",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/render.ts"
+      ],
+      "lines": 81,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-dd26925bd6",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "05239fd2e7e457281601164603ae5454541b5de7",
+      "fix": "dd26925bd633b32a93ef6bb194e5fa89e5b8244e",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "src/validator/validator.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/validator/validator.ts"
+      ],
+      "lines": 55,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-05239fd2e7",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "958f00c0e328142117b438905275e9d4e23b0892",
+      "fix": "05239fd2e7e457281601164603ae5454541b5de7",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "src/router/common.case.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/url.ts"
+      ],
+      "lines": 28,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5757",
+      "ref": "#5757",
+      "subject": "fix(ssg): do not write through a symlink that points outside the output directory (#5757)",
+      "start": "e15d4f63d2335a62be249f9e5c315047ff5ac5dc",
+      "fix": "958f00c0e328142117b438905275e9d4e23b0892",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/ssg/ssg.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "adapters/ant/src/ssg.ts",
+        "adapters/bun/src/ssg.ts",
+        "adapters/deno/src/deno.d.ts",
+        "adapters/deno/src/ssg.ts",
+        "src/helper/ssg/ssg.ts"
+      ],
+      "lines": 78,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5756",
+      "ref": "#5756",
+      "subject": "fix(serve-static): check the path returned by rewriteRequestPath (#5756)",
+      "start": "f6e5ce1473781ffa1fa245c78c4767a78988515c",
+      "fix": "e15d4f63d2335a62be249f9e5c315047ff5ac5dc",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/serve-static/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/serve-static/index.ts"
+      ],
+      "lines": 45,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5746",
+      "ref": "#5746",
+      "subject": "fix(router): reject a parameter named __proto__ in all routers (#5746)",
+      "start": "03358245b7398ee121e9262d4df60465358ff85c",
+      "fix": "9ead0de624652381b9d2ecb2826f645b3bae3970",
+      "fix_date": "2026-12-11",
+      "merge_commit": false,
+      "tests": [
+        "src/hono.test.ts",
+        "src/router/common.case.test.ts",
+        "src/router/reg-exp-router/prepared-router.test.ts",
+        "src/router/smart-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/linear-router/router.ts",
+        "src/router/pattern-router/router.ts",
+        "src/router/reg-exp-router/router.ts",
+        "src/router/trie-router/router.ts",
+        "src/router/utils.ts"
+      ],
+      "lines": 59,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5745",
+      "ref": "#5745",
+      "subject": "fix(router): reject a regex parameter with a backreference or a named group (#5745)",
+      "start": "4768f6665e5f5d3ed9c6dfe6ed80760669305fcc",
+      "fix": "03358245b7398ee121e9262d4df60465358ff85c",
+      "fix_date": "2026-12-11",
+      "merge_commit": false,
+      "tests": [
+        "src/hono.test.ts",
+        "src/router/pattern-router/router.test.ts",
+        "src/router/reg-exp-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/pattern-router/router.ts",
+        "src/router/reg-exp-router/node.ts"
+      ],
+      "lines": 55,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5740",
+      "ref": "#5740",
+      "subject": "fix(method-override): compare the Content-Type media type without regard to case (#5740)",
+      "start": "528c479b63adac93f403633915be864ea9a80626",
+      "fix": "ee089794347e66f4925db1419c1ee0844ffe33e0",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/method-override/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/method-override/index.ts"
+      ],
+      "lines": 51,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5739",
+      "ref": "#5739",
+      "subject": "fix(client): escape the parameter name in replaceUrlParam (#5739)",
+      "start": "3df015d5a915268135baa95f744fa07c8a0ac2d7",
+      "fix": "528c479b63adac93f403633915be864ea9a80626",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/client/utils.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/client/utils.ts"
+      ],
+      "lines": 21,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5738",
+      "ref": "#5738",
+      "subject": "fix(router): reject a regex parameter that starts with ^ in RegExpRouter and PatternRouter (#5738)",
+      "start": "408dd6b24538c3d4c58b25d8a1ce4347de6bc675",
+      "fix": "3df015d5a915268135baa95f744fa07c8a0ac2d7",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/hono.test.ts",
+        "src/router/pattern-router/router.test.ts",
+        "src/router/reg-exp-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/pattern-router/router.ts",
+        "src/router/reg-exp-router/node.ts"
+      ],
+      "lines": 54,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5737",
+      "ref": "#5737",
+      "subject": "fix(router): pass the route path to UnsupportedPathError in LinearRouter and PatternRouter (#5737)",
+      "start": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+      "fix": "408dd6b24538c3d4c58b25d8a1ce4347de6bc675",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/router/linear-router/router.test.ts",
+        "src/router/pattern-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/linear-router/router.ts",
+        "src/router/pattern-router/router.ts"
+      ],
+      "lines": 21,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5736",
+      "ref": "#5736",
+      "subject": "fix(linear-router): reject a literal suffix after a regex parameter (#5736)",
+      "start": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+      "fix": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/router/linear-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/linear-router/router.ts"
+      ],
+      "lines": 22,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5735",
+      "ref": "#5735",
+      "subject": "fix(linear-router): match a regex parameter that matches zero characters (#5735)",
+      "start": "26084dbd0522fbd3dcaba550b8f345254e504e74",
+      "fix": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/router/linear-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/linear-router/router.ts"
+      ],
+      "lines": 20,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5733",
+      "ref": "#5733",
+      "subject": "fix(linear-router): match a regex parameter with a lazy quantifier (#5733)",
+      "start": "1821a1c1624d177dd2fc1e371dec00af0e2ded48",
+      "fix": "79bd2775db214be949e258783caed80ac1e11d06",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/router/linear-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/linear-router/router.ts"
+      ],
+      "lines": 15,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5709",
+      "ref": "#5709",
+      "subject": "fix(jsx/dom): take only a function returned by a ref callback as its cleanup (#5709)",
+      "start": "ef4f663760e353fe3695bda08199e05bea5947c2",
+      "fix": "1821a1c1624d177dd2fc1e371dec00af0e2ded48",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/render.ts"
+      ],
+      "lines": 25,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5732",
+      "ref": "#5732",
+      "subject": "fix(linear-router): do not throw on an optional regex parameter in the middle (#5732)",
+      "start": "f2d18687692ee6300620f80f392f9eaea2c1ab29",
+      "fix": "ef4f663760e353fe3695bda08199e05bea5947c2",
+      "fix_date": "2026-12-10",
+      "merge_commit": false,
+      "tests": [
+        "src/router/linear-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/linear-router/router.ts"
+      ],
+      "lines": 10,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5708",
+      "ref": "#5708",
+      "subject": "Merge pull request #5708 from honojs/v5",
+      "start": "2b188b91c732fd347cb05708d7f0002cf316c80f",
+      "fix": "ade16fef0ec849049ccb44bd07d6df16e65b0441",
+      "fix_date": "2026-12-08",
+      "merge_commit": true,
+      "tests": [
+        "src/adapter/aws-lambda/conninfo.test.ts",
+        "src/adapter/aws-lambda/handler.test.ts",
+        "src/adapter/bun/conninfo.test.ts",
+        "src/adapter/bun/server.test.ts",
+        "src/adapter/bun/websocket.test.ts",
+        "src/adapter/cloudflare-pages/conninfo.test.ts",
+        "src/adapter/cloudflare-pages/handler.test.ts",
+        "src/adapter/cloudflare-workers/conninfo.test.ts",
+        "src/adapter/cloudflare-workers/serve-static.test.ts",
+        "src/adapter/cloudflare-workers/utils.test.ts",
+        "src/adapter/cloudflare-workers/websocket.test.ts",
+        "src/adapter/deno/conninfo.test.ts",
+        "src/adapter/deno/websocket.test.ts",
+        "src/adapter/lambda-edge/conninfo.test.ts",
+        "src/adapter/lambda-edge/handler.test.ts",
+        "src/adapter/netlify/conninfo.test.ts",
+        "src/adapter/service-worker/handler.test.ts",
+        "src/adapter/vercel/conninfo.test.ts",
+        "src/adapter/vercel/handler.test.ts",
+        "src/client/client.test.ts",
+        "src/client/types.test.ts",
+        "src/compose.test.ts",
+        "src/context.test.ts",
+        "src/helper/cookie/index.test.ts",
+        "src/helper/handler/compose-handlers.test.ts",
+        "src/helper/handler/define-handler.test.ts",
+        "src/helper/handler/index.test.ts",
+        "src/helper/ssg/ssg.test.tsx",
+        "src/hono.test.ts",
+        "src/jsx/signal/index.test.tsx",
+        "src/middleware/cache/index.test.ts",
+        "src/middleware/jwt/index.test.ts",
+        "src/middleware/logger/index.test.ts",
+        "src/middleware/mount/index.test.ts",
+        "src/request.test.ts",
+        "src/router/common.case.test.ts",
+        "src/router/linear-router/router.test.ts",
+        "src/router/pattern-router/router.test.ts",
+        "src/router/reg-exp-router/prepared-router.test.ts",
+        "src/router/reg-exp-router/router.test.ts",
+        "src/router/utils.test.ts",
+        "src/utils/buffer.test.ts",
+        "src/utils/color.test.ts",
+        "src/utils/cookie.test.ts",
+        "src/utils/mount.test.ts",
+        "src/utils/url.test.ts"
+      ],
+      "deleted_tests": [
+        "src/adapter/aws-lambda/conninfo.test.ts",
+        "src/adapter/aws-lambda/handler.test.ts",
+        "src/adapter/bun/conninfo.test.ts",
+        "src/adapter/bun/server.test.ts",
+        "src/adapter/bun/websocket.test.ts",
+        "src/adapter/cloudflare-pages/conninfo.test.ts",
+        "src/adapter/cloudflare-pages/handler.test.ts",
+        "src/adapter/cloudflare-workers/conninfo.test.ts",
+        "src/adapter/cloudflare-workers/serve-static.test.ts",
+        "src/adapter/cloudflare-workers/utils.test.ts",
+        "src/adapter/cloudflare-workers/websocket.test.ts",
+        "src/adapter/deno/conninfo.test.ts",
+        "src/adapter/deno/websocket.test.ts",
+        "src/adapter/lambda-edge/conninfo.test.ts",
+        "src/adapter/lambda-edge/handler.test.ts",
+        "src/adapter/netlify/conninfo.test.ts",
+        "src/adapter/service-worker/handler.test.ts",
+        "src/adapter/vercel/conninfo.test.ts",
+        "src/adapter/vercel/handler.test.ts"
+      ],
+      "sources": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "adapters/ant/README.md",
+        "adapters/ant/package.json",
+        "adapters/ant/src/conninfo.ts",
+        "adapters/ant/src/index.ts",
+        "adapters/ant/src/serve-static.ts",
+        "adapters/ant/src/server.ts",
+        "adapters/ant/src/ssg.ts",
+        "adapters/ant/src/websocket.ts",
+        "adapters/ant/test/conninfo.test.ts",
+        "adapters/ant/test/serve-static.test.ts",
+        "adapters/ant/test/server.test.ts",
+        "adapters/ant/test/websocket.test.ts",
+        "adapters/ant/tsconfig.json",
+        "adapters/ant/vite.config.ts",
+        "build/declaration-emit.test.ts",
+        "build/jsx-types.test.ts",
+        "docs/MAINTAINING.md",
+        "docs/MIGRATION.md",
+        "jsr.json",
+        "package.cjs.json",
+        "package.json",
+        "pnpm-lock.yaml",
+        "runtime-tests/bun/index.test.tsx",
+        "runtime-tests/deno-jsx/jsx.test.tsx",
+        "runtime-tests/workerd/index.test.ts",
+        "runtime-tests/workerd/index.ts",
+        "src/adapter/aws-lambda/conninfo.ts",
+        "src/adapter/aws-lambda/handler.ts",
+        "src/adapter/aws-lambda/index.ts",
+        "src/adapter/aws-lambda/types.ts",
+        "src/adapter/bun/conninfo.ts",
+        "src/adapter/bun/index.ts",
+        "src/adapter/bun/serve-static.ts",
+        "src/adapter/bun/server.ts",
+        "src/adapter/bun/ssg.ts",
+        "src/adapter/bun/websocket.ts",
+        "src/adapter/cloudflare-pages/conninfo.ts",
+        "src/adapter/cloudflare-pages/handler.ts",
+        "src/adapter/cloudflare-pages/index.ts",
+        "src/adapter/cloudflare-workers/conninfo.ts",
+        "src/adapter/cloudflare-workers/index.ts",
+        "src/adapter/cloudflare-workers/serve-static-module.ts",
+        "src/adapter/cloudflare-workers/serve-static.ts",
+        "src/adapter/cloudflare-workers/utils.ts",
+        "src/adapter/cloudflare-workers/websocket.ts",
+        "src/adapter/deno/conninfo.ts",
+        "src/adapter/deno/deno.d.ts",
+        "src/adapter/deno/index.ts",
+        "src/adapter/deno/serve-static.ts",
+        "src/adapter/deno/ssg.ts",
+        "src/adapter/deno/websocket.ts",
+        "src/adapter/lambda-edge/conninfo.ts",
+        "src/adapter/lambda-edge/handler.ts",
+        "src/adapter/lambda-edge/index.ts",
+        "src/adapter/netlify/conninfo.ts",
+        "src/adapter/netlify/handler.ts",
+        "src/adapter/netlify/index.ts",
+        "src/adapter/netlify/mod.ts",
+        "src/adapter/service-worker/handler.ts",
+        "src/adapter/service-worker/index.ts",
+        "src/adapter/service-worker/types.ts",
+        "src/adapter/vercel/conninfo.ts",
+        "src/adapter/vercel/handler.ts",
+        "src/adapter/vercel/index.ts",
+        "src/compose.ts",
+        "src/context.ts",
+        "src/helper/adapter/index.ts",
+        "src/helper/factory/index.ts",
+        "src/helper/handler/compose-handlers.ts",
+        "src/helper/handler/define-handler.ts",
+        "src/helper/handler/define-middleware.ts",
+        "src/helper/handler/index.ts",
+        "src/helper/html/index.ts",
+        "src/helper/ssg/middleware.ts",
+        "src/helper/ssg/ssg.ts",
+        "src/hono-base.ts",
+        "src/jsx/base.ts",
+        "src/jsx/constants.ts",
+        "src/jsx/dom/render.ts",
+        "src/jsx/jsx-runtime.ts",
+        "src/jsx/signal/index.ts",
+        "src/middleware/basic-auth/index.ts",
+        "src/middleware/bearer-auth/index.ts",
+        "src/middleware/cache/index.ts",
+        "src/middleware/logger/index.ts",
+        "src/middleware/serve-static/index.ts",
+        "src/request.ts",
+        "src/router/linear-router/router.ts",
+        "src/router/pattern-router/router.ts",
+        "src/router/reg-exp-router/node.ts",
+        "src/router/reg-exp-router/router.ts",
+        "src/router/trie-router/node.ts",
+        "src/router/trie-router/router.ts",
+        "src/router/utils.ts",
+        "src/utils/buffer.ts",
+        "src/utils/color.ts",
+        "src/utils/constants.ts",
+        "src/utils/cookie.ts",
+        "src/utils/http-status.ts",
+        "src/utils/url.ts",
+        "src/validator/validator.ts",
+        "tsconfig.build.json",
+        "vite.config.ts"
+      ],
+      "lines": 14354,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5705",
+      "ref": "#5705",
+      "subject": "fix(utils/types): end a recursive type of `JSONParsed` with a strict JSON value (#5705)",
+      "start": "717dc17cb80bff270ddc557614fe3c3e1b916a1f",
+      "fix": "78e7667fc4d10599b5bdcb513a9f8039fdb80be9",
+      "fix_date": "2026-12-07",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/types.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/types.ts"
+      ],
+      "lines": 23,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-19069e711d",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "0c91d4e72099e5698a04a105b790c6250f23acd9",
+      "fix": "19069e711d0411a36595526234ad1c57a3f9b00d",
+      "fix_date": "2026-11-27",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/url.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/url.ts"
+      ],
+      "lines": 13,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-0c91d4e720",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "d6e480481384a04ae2404a40243caebb5b2344ab",
+      "fix": "0c91d4e72099e5698a04a105b790c6250f23acd9",
+      "fix_date": "2026-11-27",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/combine/index.test.ts",
+        "src/router/trie-router/router.test.ts",
+        "src/utils/url.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/url.ts"
+      ],
+      "lines": 54,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-d6e4804813",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "9c2f2948498434506f9ebc77a213bf67a2da5603",
+      "fix": "d6e480481384a04ae2404a40243caebb5b2344ab",
+      "fix_date": "2026-11-27",
+      "merge_commit": false,
+      "tests": [
+        "src/router/trie-router/router.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/router/trie-router/node.ts"
+      ],
+      "lines": 29,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5681",
+      "ref": "#5681",
+      "subject": "fix(utils/body): skip keys with `constructor.prototype` in `parseBody()` (#5681)",
+      "start": "d867b9deb6a75907e57651fe8d615a8789355ce5",
+      "fix": "a325a49160682f5ada172f9f02a96627eef3987c",
+      "fix_date": "2026-11-25",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/body.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/body.ts"
+      ],
+      "lines": 23,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5680",
+      "ref": "#5680",
+      "subject": "fix(streaming): accept a sync onError callback (#5680)",
+      "start": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+      "fix": "d867b9deb6a75907e57651fe8d615a8789355ce5",
+      "fix_date": "2026-11-25",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/streaming/sse.test.tsx",
+        "src/helper/streaming/stream.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/streaming/sse.ts",
+        "src/helper/streaming/stream.ts",
+        "src/helper/streaming/text.ts"
+      ],
+      "lines": 44,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5679",
+      "ref": "#5679",
+      "subject": "fix(sse): reject line breaks in `retry` (#5679)",
+      "start": "a4b4e9344f54afec23e9b653807485d4418e0731",
+      "fix": "79f23af6080ad49f35f9e4fd1a4d9becb63c552f",
+      "fix_date": "2026-11-24",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/streaming/sse.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/streaming/sse.ts"
+      ],
+      "lines": 28,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5678",
+      "ref": "#5678",
+      "subject": "fix(jsx): do not treat a plain object child as an array (#5678)",
+      "start": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+      "fix": "a4b4e9344f54afec23e9b653807485d4418e0731",
+      "fix_date": "2026-11-24",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/base.ts"
+      ],
+      "lines": 11,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5677",
+      "ref": "#5677",
+      "subject": "fix(utils/mime): return undefined for an extension that is an inherited property name (#5677)",
+      "start": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+      "fix": "979ebdfd7a62000fabfdd7aafd5e1901a700d2aa",
+      "fix_date": "2026-11-24",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/mime.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/mime.ts"
+      ],
+      "lines": 8,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5676",
+      "ref": "#5676",
+      "subject": "fix(basic-auth): throw an error if the username or the password is not a string (#5676)",
+      "start": "5704c751370ebbdbb7d34587db0696277982274e",
+      "fix": "dd30c11ee00db2c4712735de9f31287a92d4b852",
+      "fix_date": "2026-11-24",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/basic-auth/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/basic-auth/index.ts"
+      ],
+      "lines": 33,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5673",
+      "ref": "#5673",
+      "subject": "fix(jwt): accept only the canonical encoding of a signature (#5673)",
+      "start": "7d3fc31045e95ed01b4aa02bd0514175436f5d02",
+      "fix": "c59d3ddad4dc07ac16e3fb796d511ee29be0c98b",
+      "fix_date": "2026-11-23",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/jwt/jwt.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/jwt/jwt.ts"
+      ],
+      "lines": 43,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5672",
+      "ref": "#5672",
+      "subject": "fix(client): remove trailing slashes of the base URL without a regular expression (#5672)",
+      "start": "2bd851c8489d80f6f03412217793cbcfd9450c86",
+      "fix": "7d3fc31045e95ed01b4aa02bd0514175436f5d02",
+      "fix_date": "2026-11-23",
+      "merge_commit": false,
+      "tests": [
+        "src/client/utils.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/client/utils.ts"
+      ],
+      "lines": 21,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5669",
+      "ref": "#5669",
+      "subject": "fix(client): do not change the host with a path param (#5669)",
+      "start": "cd50668335738d170ecd03e783f2f2d5317b95d6",
+      "fix": "accfec97bc7e5c62be27a6907ab7cc4b663d5572",
+      "fix_date": "2026-11-23",
+      "merge_commit": false,
+      "tests": [
+        "src/client/utils.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/client/utils.ts"
+      ],
+      "lines": 37,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5665",
+      "ref": "#5665",
+      "subject": "fix(aws-lambda,lambda-edge): keep a leading UTF-8 BOM in a text body (#5665)",
+      "start": "01b43fbb1b61147f9965fa14f32e2c2326610166",
+      "fix": "64d4cd2234af8d6fffec31f94d67720017ce386b",
+      "fix_date": "2026-11-22",
+      "merge_commit": false,
+      "tests": [
+        "src/adapter/aws-lambda/handler.test.ts",
+        "src/adapter/lambda-edge/handler.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "adapters/aws-lambda/src/handler.test.ts",
+        "adapters/aws-lambda/src/handler.ts",
+        "adapters/lambda-edge/src/handler.test.ts",
+        "adapters/lambda-edge/src/handler.ts",
+        "src/adapter/aws-lambda/handler.ts",
+        "src/adapter/lambda-edge/handler.ts"
+      ],
+      "lines": 64,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5660",
+      "ref": "#5660",
+      "subject": "fix(jsx): isolate the value of each async Provider (#5660)",
+      "start": "e86bdaf4c98035b6a0fa8b76e84061e518813ce1",
+      "fix": "24f5adac3a4713e8898839f68b0ac88e3d450f3e",
+      "fix_date": "2026-11-22",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/context.ts"
+      ],
+      "lines": 93,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5656",
+      "ref": "#5656",
+      "subject": "fix(jsx/dom): restore the useActionState changes removed by #5636 (#5656)",
+      "start": "75ff8e3ea18485589816881c6278bc9783e56602",
+      "fix": "e86bdaf4c98035b6a0fa8b76e84061e518813ce1",
+      "fix_date": "2026-11-22",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/hooks/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/hooks/index.ts"
+      ],
+      "lines": 109,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5658",
+      "ref": "#5658",
+      "subject": "fix(utils/types): keep JSONParsed cheap for non-recursive types (#5658)",
+      "start": "a8ae5b1d6e8502ce61cd9e7b853d8107e377fc7b",
+      "fix": "75ff8e3ea18485589816881c6278bc9783e56602",
+      "fix_date": "2026-11-19",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/types.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/types.ts"
+      ],
+      "lines": 11,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5653",
+      "ref": "#5653",
+      "subject": "fix(helper/websocket): do not depend on DOM-only types (#5653)",
+      "start": "fd7a3305afcc26cc180c4e0417e1bcf4df3125b0",
+      "fix": "a8ae5b1d6e8502ce61cd9e7b853d8107e377fc7b",
+      "fix_date": "2026-11-18",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/websocket/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/websocket/index.ts"
+      ],
+      "lines": 28,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5652",
+      "ref": "#5652",
+      "subject": "fix(cookie): do not accept a lone double quote as a cookie value (#5652)",
+      "start": "95431d13f868cfd40ad49475d8c1999ca132ff84",
+      "fix": "fd7a3305afcc26cc180c4e0417e1bcf4df3125b0",
+      "fix_date": "2026-11-18",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/cookie.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/cookie.ts"
+      ],
+      "lines": 11,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5651",
+      "ref": "#5651",
+      "subject": "fix(compress): send the compressed response headers for HEAD requests (#5651)",
+      "start": "a46d6025e4f59218ced85331029ba3be9ad487f0",
+      "fix": "95431d13f868cfd40ad49475d8c1999ca132ff84",
+      "fix_date": "2026-11-18",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/compress/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/compress/index.ts"
+      ],
+      "lines": 38,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5650",
+      "ref": "#5650",
+      "subject": "fix(client): keep class instances in the init options as they are (#5650)",
+      "start": "676c8f80fcafc49e6e74c847a8f0d9c44cc7faee",
+      "fix": "a46d6025e4f59218ced85331029ba3be9ad487f0",
+      "fix_date": "2026-11-18",
+      "merge_commit": false,
+      "tests": [
+        "src/client/client.test.ts",
+        "src/client/utils.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/client/utils.ts"
+      ],
+      "lines": 37,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5639",
+      "ref": "#5639",
+      "subject": "feat(jwt): add a typ option to verify the token header (#5639)",
+      "start": "0e24cf650659915629e8b3c401a4799dc89604b3",
+      "fix": "9995a384d90bc5aa42b70d7a761469e278ee5076",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/jwt/index.test.ts",
+        "src/utils/jwt/jwt.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/jwt/jwt.ts"
+      ],
+      "lines": 117,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "9995a384d90bc5aa42b70d7a761469e278ee5076",
+          "applied": true,
+          "exit": 0,
+          "seconds": 1.9,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/hono/logs/pr-5639/fix.log"
+        },
+        "start": {
+          "rev": "0e24cf650659915629e8b3c401a4799dc89604b3",
+          "applied": true,
+          "exit": 1,
+          "seconds": 1.9,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/hono/logs/pr-5639/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Recent fixes and features with tests, in different areas, chosen for the first round of ten",
+        "by": "agent",
+        "at": "2026-12-24T14:34:49+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T14:32:46+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false src/middleware/jwt/index.test.ts src/utils/jwt/jwt.test.ts",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "feature",
+        "public": true,
+        "scope": [
+          "src/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "Please add a `typ` option to JWT verification, so that a service can ask for one kind of token, for example `at+jwt` access tokens. It should work in `verify()`, in `verifyWithJwks()`, and in the `verification` option of the `jwt()` and `jwk()` middleware. It takes a string or an array of strings. When it is set, the `typ` in the token's header must be one of them. A token with another `typ`, or without one, is rejected with `JwtHeaderInvalid`. Without the option, only `JWT` or no `typ` is accepted, as today. In both cases, compare as RFC 7515 says: ignore case, and treat `application/at+jwt` and `at+jwt` as the same.\n",
+        "behavior": "JWT verification has a typ option.",
+        "criterion": "verify, verifyWithJwks, jwt() and jwk() accept only tokens of the expected types, and the default stays JWT or no typ.",
+        "category": "security",
+        "notes": "The original tests call the internal isTokenHeader with a second argument. The hidden tests use only the public functions."
+      },
+      "task": "hono--pr-5639"
+    },
+    {
+      "id": "pr-5634",
+      "ref": "#5634",
+      "subject": "feat(secure-headers): add an overwrite option (#5634)",
+      "start": "ab74a8dd94e35784a2a456a47f35e8bbd61f9ab9",
+      "fix": "0e24cf650659915629e8b3c401a4799dc89604b3",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/secure-headers/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/secure-headers/secure-headers.ts"
+      ],
+      "lines": 48,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "0e24cf650659915629e8b3c401a4799dc89604b3",
+          "applied": true,
+          "exit": 0,
+          "seconds": 0.8,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/hono/logs/pr-5634/fix.log"
+        },
+        "start": {
+          "rev": "ab74a8dd94e35784a2a456a47f35e8bbd61f9ab9",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.8,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/hono/logs/pr-5634/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Recent fixes and features with tests, in different areas, chosen for the first round of ten",
+        "by": "agent",
+        "at": "2026-12-24T14:34:49+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T14:32:44+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false src/middleware/secure-headers/index.test.ts",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "feature",
+        "public": true,
+        "scope": [
+          "src/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "Please add an `overwrite` option to the `secureHeaders` middleware. By default it is `true` and nothing changes: the middleware replaces a header that the response already has. With `overwrite: false`, it keeps the headers that the response already has, and only adds the ones that are missing.\n",
+        "behavior": "secureHeaders has an overwrite option.",
+        "criterion": "With overwrite: false, headers already on the response are kept and missing ones are added. Without it, they are replaced as before.",
+        "category": "middleware",
+        "notes": "The hidden tests add a Response built by the handler, a second secureHeaders closer to the handler and a nonce."
+      },
+      "task": "hono--pr-5634"
+    },
+    {
+      "id": "pr-5645",
+      "ref": "#5645",
+      "subject": "fix(utils/types): stop JSONParsed at a recursive JSON type (#5645)",
+      "start": "399e7c92071b4f717f532087ff67cd2843ffd01b",
+      "fix": "ab74a8dd94e35784a2a456a47f35e8bbd61f9ab9",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/types.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/types.ts"
+      ],
+      "lines": 56,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5643",
+      "ref": "#5643",
+      "subject": "fix(lambda-edge): omit body in a 204 result (#5643)",
+      "start": "dea44c8880b91a5b6e19469ca3715660eabdb864",
+      "fix": "399e7c92071b4f717f532087ff67cd2843ffd01b",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/adapter/lambda-edge/handler.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "adapters/lambda-edge/src/handler.test.ts",
+        "adapters/lambda-edge/src/handler.ts",
+        "src/adapter/lambda-edge/handler.ts"
+      ],
+      "lines": 58,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5644",
+      "ref": "#5644",
+      "subject": "fix(jsx/dom): keep a falsy Suspense fallback (#5644)",
+      "start": "2198388011e5ea75bebba2843b4cb81ea060b7ac",
+      "fix": "dea44c8880b91a5b6e19469ca3715660eabdb864",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/components.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/components.ts"
+      ],
+      "lines": 54,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5392",
+      "ref": "#5392",
+      "subject": "fix(combine): continue the chain when a Condition returns true in every() (#5392)",
+      "start": "6dc11ed09e253f8b38374f21b60837803d66c756",
+      "fix": "265f36be629379967d90ccd6f6d5f121a3c6901c",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/combine/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/combine/index.ts"
+      ],
+      "lines": 24,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5642",
+      "ref": "#5642",
+      "subject": "fix(jsx/dom): restore attributes and effects when Suspense children suspend again (#5642)",
+      "start": "64a1d5a9e53bf244ab13caff7b7d64dcbfb803de",
+      "fix": "6dc11ed09e253f8b38374f21b60837803d66c756",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/components.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/render.ts"
+      ],
+      "lines": 46,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5641",
+      "ref": "#5641",
+      "subject": "fix(method-override): drop the body when overriding to GET or HEAD (#5641)",
+      "start": "69b898ebb717f2e40cf69edbca1ea266f1238c03",
+      "fix": "64a1d5a9e53bf244ab13caff7b7d64dcbfb803de",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/method-override/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/method-override/index.ts"
+      ],
+      "lines": 159,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5640",
+      "ref": "#5640",
+      "subject": "fix(proxy): drop Transfer-Encoding and Keep-Alive from the headers option (#5640)",
+      "start": "fb48e2b295dd434a67a050c453f4d5d815b2972c",
+      "fix": "69b898ebb717f2e40cf69edbca1ea266f1238c03",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/proxy/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/proxy/index.ts"
+      ],
+      "lines": 29,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5620",
+      "ref": "#5620",
+      "subject": "fix(bun): pass errors thrown in WebSocket handlers to onError (#5620)",
+      "start": "bfdc9723c347d938be1e5ccdcf80e68388acd1b8",
+      "fix": "fb48e2b295dd434a67a050c453f4d5d815b2972c",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/adapter/bun/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "adapters/bun/src/websocket.test.ts",
+        "adapters/bun/src/websocket.ts",
+        "src/adapter/bun/websocket.ts"
+      ],
+      "lines": 212,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5637",
+      "ref": "#5637",
+      "subject": "fix(jsx/dom): keep keyed components in order when they update with a reorder (#5637)",
+      "start": "c49a32dd97bd6e297036190541e38d902cf81225",
+      "fix": "bfdc9723c347d938be1e5ccdcf80e68388acd1b8",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/render.ts"
+      ],
+      "lines": 88,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "bfdc9723c347d938be1e5ccdcf80e68388acd1b8",
+          "applied": true,
+          "exit": 0,
+          "seconds": 3.6,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/hono/logs/pr-5637/fix.log"
+        },
+        "start": {
+          "rev": "c49a32dd97bd6e297036190541e38d902cf81225",
+          "applied": true,
+          "exit": 1,
+          "seconds": 2.4,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/hono/logs/pr-5637/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Recent fixes and features with tests, in different areas, chosen for the first round of ten",
+        "by": "agent",
+        "at": "2026-12-24T14:34:49+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T14:32:54+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false src/jsx/dom/index.test.tsx",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "bug-fix",
+        "public": true,
+        "scope": [
+          "src/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "In `hono/jsx/dom`, a keyed list can end up in the wrong order on the page. It happens when I reorder the list and its rows update their own state at the same time: rows `a, b, c, d` reordered to `b, c, d, a` are shown as `d, a, b, c`. It can also go wrong when only one row updates after the reorder. The page should show the new order, and the rows should keep their state.\n",
+        "behavior": "Keyed rows follow a reorder when they update in the same tick.",
+        "criterion": "Every order of four rows is shown correctly, in an element, in a fragment and between other rows, and the rows keep their state.",
+        "category": "jsx-dom",
+        "notes": "The hidden tests try all 24 orders of four rows in four layouts, with the state in the row or in a nested component, and with the updates in either order or scheduled. They also update one row later, and show a row that was empty."
+      },
+      "task": "hono--pr-5637"
+    },
+    {
+      "id": "pr-5638",
+      "ref": "#5638",
+      "subject": "fix(jsx/dom): keep an ErrorBoundary in sync when its parent re-renders (#5638)",
+      "start": "354836132e32d87637b30e8c3a60fd2d997ba2a8",
+      "fix": "c49a32dd97bd6e297036190541e38d902cf81225",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/components.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/render.ts"
+      ],
+      "lines": 67,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5636",
+      "ref": "#5636",
+      "subject": "fix(jsx/dom): reset a form's pending state when its action rejects (#5636)",
+      "start": "0d43a7472ae406b0e8e6a0d9d4095c7476d9b406",
+      "fix": "354836132e32d87637b30e8c3a60fd2d997ba2a8",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/hooks/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/hooks/index.ts",
+        "src/jsx/dom/intrinsic-element/components.ts"
+      ],
+      "lines": 207,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5635",
+      "ref": "#5635",
+      "subject": "fix(jsx/dom): align useActionState with React 19 (#5635)",
+      "start": "6e8fbe186665d48a59c9aafc5e065925a168a37b",
+      "fix": "0d43a7472ae406b0e8e6a0d9d4095c7476d9b406",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/dom/hooks/index.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/dom/hooks/index.ts"
+      ],
+      "lines": 109,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5594",
+      "ref": "#5594",
+      "subject": "fix(jsx): render an async component that returns null, a boolean, or a  number (#5594)",
+      "start": "f6fbaf0299c48eea9e656e03e2ffe7ac755e8823",
+      "fix": "6e8fbe186665d48a59c9aafc5e065925a168a37b",
+      "fix_date": "2026-11-16",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/html/index.test.ts",
+        "src/jsx/index.test.tsx",
+        "src/jsx/streaming.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/base.ts",
+        "src/utils/html.ts"
+      ],
+      "lines": 98,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-c7ff08f13b",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "b982c0292eefe44e1c898acc3952ec5bb80a30f4",
+      "fix": "c7ff08f13b9c6cc8de72f65d0a65e4b3beb1c5dd",
+      "fix_date": "2026-11-11",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/serve-static/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/serve-static/index.ts"
+      ],
+      "lines": 24,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-b982c0292e",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "9aeb45b40a9b600399e977eabc076d82df43cc92",
+      "fix": "b982c0292eefe44e1c898acc3952ec5bb80a30f4",
+      "fix_date": "2026-11-11",
+      "merge_commit": false,
+      "tests": [
+        "src/hono.test.ts",
+        "src/middleware/mount/index.test.ts",
+        "src/utils/mount.test.ts",
+        "src/utils/url.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/hono-base.ts",
+        "src/middleware/mount/index.ts",
+        "src/utils/mount.ts",
+        "src/utils/url.ts"
+      ],
+      "lines": 663,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-9aeb45b40a",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "b0af6bb93c0337357f6a3d8b95fde2d416c43fd3",
+      "fix": "9aeb45b40a9b600399e977eabc076d82df43cc92",
+      "fix_date": "2026-11-11",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/body-limit/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/body-limit/index.ts"
+      ],
+      "lines": 42,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-b0af6bb93c",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "61f7c59e50244ab4d2dd83c151928cf7ea448510",
+      "fix": "b0af6bb93c0337357f6a3d8b95fde2d416c43fd3",
+      "fix_date": "2026-11-11",
+      "merge_commit": false,
+      "tests": [
+        "src/validator/validator.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/validator/validator.ts"
+      ],
+      "lines": 57,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5618",
+      "ref": "#5618",
+      "subject": "fix(factory): keep independent return types for nine handlers (#5618)",
+      "start": "eb754bd5ef22c63f1634a4c374a86be086f85710",
+      "fix": "1534ffa3e9c576dc3b13d8d514c85c6e2e28c1a4",
+      "fix_date": "2026-11-07",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/factory/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/factory/index.ts"
+      ],
+      "lines": 32,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5615",
+      "ref": "#5615",
+      "subject": "fix(jsx): do not render ref objects as attributes (#5615)",
+      "start": "6cbe361b7ad2947fd672f23ed689eef81c2f0615",
+      "fix": "eb754bd5ef22c63f1634a4c374a86be086f85710",
+      "fix_date": "2026-11-05",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/index.test.tsx",
+        "src/jsx/jsx-runtime.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/base.ts"
+      ],
+      "lines": 16,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5512",
+      "ref": "#5512",
+      "subject": "fix(jsx): escape element and object attribute values (#5512)",
+      "start": "8b7f9e97d661dbc8e933cf81dc36fec8d35b9146",
+      "fix": "6cbe361b7ad2947fd672f23ed689eef81c2f0615",
+      "fix_date": "2026-11-05",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/base.test.tsx",
+        "src/jsx/jsx-runtime.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "runtime-tests/deno-jsx/jsx.test.tsx",
+        "src/jsx/base.ts",
+        "src/jsx/constants.ts",
+        "src/jsx/jsx-runtime.ts"
+      ],
+      "lines": 426,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5483",
+      "ref": "#5483",
+      "subject": "fix(aws-lambda): sanitize non-ASCII header values in API Gateway v2 events (#5483)",
+      "start": "7852e0a1e07f1d686f78f91589c7f9b573ca8bae",
+      "fix": "8b7f9e97d661dbc8e933cf81dc36fec8d35b9146",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/adapter/aws-lambda/handler.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "adapters/aws-lambda/src/handler.test.ts",
+        "adapters/aws-lambda/src/handler.ts",
+        "src/adapter/aws-lambda/handler.ts"
+      ],
+      "lines": 34,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5381",
+      "ref": "#5381",
+      "subject": "fix(ssg): do not reuse created directories across toSSG runs (#5381)",
+      "start": "bcfd02bb50fb015587aac7fe1745b5b2b61361ec",
+      "fix": "7852e0a1e07f1d686f78f91589c7f9b573ca8bae",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/ssg/ssg.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/ssg/ssg.ts"
+      ],
+      "lines": 31,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5430",
+      "ref": "#5430",
+      "subject": "fix(jsx): add the CSP nonce to all scripts generated by ErrorBoundary (#5430)",
+      "start": "456fe46354ca06bd3c403e6a4b1c249bf1275d2c",
+      "fix": "bcfd02bb50fb015587aac7fe1745b5b2b61361ec",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/jsx/components.test.tsx"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/jsx/components.ts"
+      ],
+      "lines": 50,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5611",
+      "ref": "#5611",
+      "subject": "fix(cookie): match the __Secure- and __Host- prefixes case-insensitively in CookieConstraint (#5611)",
+      "start": "98b35afc0e8d70dc07bf59c3b796c9cbfdd4c7a7",
+      "fix": "456fe46354ca06bd3c403e6a4b1c249bf1275d2c",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/cookie.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/cookie.ts"
+      ],
+      "lines": 23,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5427",
+      "ref": "#5427",
+      "subject": "fix(accepts): preserve exact media type quality over subtype wildcards (#5427)",
+      "start": "b3f127207b49a98be52d626c026f61054286e5c6",
+      "fix": "98b35afc0e8d70dc07bf59c3b796c9cbfdd4c7a7",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/accepts/accepts.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/accepts/accepts.ts"
+      ],
+      "lines": 60,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5353",
+      "ref": "#5353",
+      "subject": "fix(etag): preserve commas within quoted entity tags (#5353)",
+      "start": "2b3f65a7a73ec6f38323823ad09f9be90019e287",
+      "fix": "b3f127207b49a98be52d626c026f61054286e5c6",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/etag/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/etag/index.ts"
+      ],
+      "lines": 34,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5478",
+      "ref": "#5478",
+      "subject": "fix(timing): escape double quotes and backslashes in Server-Timing descriptions (#5478)",
+      "start": "e44d0a5329b0c2c7b540020abe86e3a8e8666f37",
+      "fix": "28e7498e88cc3d0dad2bc22ffece685dfb16eff7",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/timing/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/timing/timing.ts"
+      ],
+      "lines": 54,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5449",
+      "ref": "#5449",
+      "subject": "fix(utils/mime,ssg): match media types case-insensitively (#5449)",
+      "start": "edae2bf701e37e49f4603e9ce62d7466624e3ed4",
+      "fix": "e44d0a5329b0c2c7b540020abe86e3a8e8666f37",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/helper/ssg/ssg.test.tsx",
+        "src/utils/mime.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/helper/ssg/ssg.ts",
+        "src/utils/mime.ts"
+      ],
+      "lines": 32,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5363",
+      "ref": "#5363",
+      "subject": "fix(timing): honor an explicit precision of 0 in setMetric (#5363)",
+      "start": "c0fd46eb6f9f3330f0763913b0b74548a966718d",
+      "fix": "edae2bf701e37e49f4603e9ce62d7466624e3ed4",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/timing/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/timing/timing.ts"
+      ],
+      "lines": 93,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5609",
+      "ref": "#5609",
+      "subject": "fix(client): detect the JSON media type with whitespace before a parameter (#5609)",
+      "start": "a512ba4feeca157090dfd894dbaf1380f214ccf4",
+      "fix": "c0fd46eb6f9f3330f0763913b0b74548a966718d",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/client/utils.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/client/fetch-result-please.ts"
+      ],
+      "lines": 15,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5606",
+      "ref": "#5606",
+      "subject": "fix(etag,pretty-json): cancel the discarded response body (#5606)",
+      "start": "846e95259bd452fd07286898658897d0fef436dd",
+      "fix": "a512ba4feeca157090dfd894dbaf1380f214ccf4",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/middleware/etag/index.test.ts",
+        "src/middleware/pretty-json/index.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/middleware/etag/index.ts",
+        "src/middleware/pretty-json/index.ts"
+      ],
+      "lines": 41,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5607",
+      "ref": "#5607",
+      "subject": "fix(utils/url): do not match a query key across separators (#5607)",
+      "start": "f98dcc9cc613b3e2b76326604a9338c79187f929",
+      "fix": "846e95259bd452fd07286898658897d0fef436dd",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/url.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/url.ts"
+      ],
+      "lines": 13,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-5608",
+      "ref": "#5608",
+      "subject": "fix(cookie): match the __Secure- and __Host- prefixes case-insensitively (#5608)",
+      "start": "c91b60a251186fb024557c6d55a11d8e388f179c",
+      "fix": "f98dcc9cc613b3e2b76326604a9338c79187f929",
+      "fix_date": "2026-11-04",
+      "merge_commit": false,
+      "tests": [
+        "src/utils/cookie.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils/cookie.ts"
+      ],
+      "lines": 19,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    }
+  ]
+}

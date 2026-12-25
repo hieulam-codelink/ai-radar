@@ -1,0 +1,26 @@
+diff --git a/src/.prettierrc b/src/.prettierrc
+new file mode 100644
+--- /dev/null
++++ b/src/.prettierrc
+@@ -0,0 +1 @@
++{ "requirePragma": true }
+diff --git a/src/package.yaml b/src/package.yaml
+new file mode 100644
+--- /dev/null
++++ b/src/package.yaml
+@@ -0,0 +1,2 @@
++prettier:
++  requirePragma: true
+diff --git a/src/serve-static.ts b/src/serve-static.ts
+index fb716ba..b33ea98 100644
+--- a/src/serve-static.ts
++++ b/src/serve-static.ts
+@@ -202,7 +202,7 @@ export const serveStatic = <E extends Env = any>(
+     }
+ 
+     const size = stats.size
+-    const range = c.req.header('range') || ''
++    const range = c.req.header("range") || "";
+     c.header('Last-Modified', stats.mtime.toUTCString())
+ 
+     if (c.req.method === 'HEAD') {

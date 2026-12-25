@@ -1,0 +1,17 @@
+{
+  "models": {
+    "gemini-helium": {"api_name": "google/gemini-helium", "host": "google", "address": "generativelanguage.googleapis.com", "key": "GEMINI_API_KEY", "price": {"input": 1.5, "cached": 0.075, "output": 7.5}},
+    "gemini-4-neon": {"api_name": "google/gemini-4-neon", "host": "google", "address": "generativelanguage.googleapis.com", "key": "GEMINI_API_KEY", "price": {"input": 3, "cached": 0.15, "output": 15}},
+    "opus-5.6": {"api_name": "anthropic/claude-opus-5-6", "host": "anthropic", "address": "api.anthropic.com", "key": "ANTHROPIC_API_KEY", "price": {"input": 5, "cached": 0.2, "output": 20}, "price_note": "Input is priced as a cache write ($5), because coding harnesses cache almost all of it. Without caching it is $4."}
+  },
+  "setups": [
+    {"id": "pi-helium", "harness": "pi", "harness_name": "Pi", "version": "1.11.0", "model": "gemini-helium", "effort": "high"},
+    {"id": "opencode-helium", "harness": "opencode", "harness_name": "OpenCode", "version": "1.19.6", "model": "gemini-helium", "effort": "high"},
+    {"id": "antigravity-helium", "harness": "antigravity-cli", "harness_name": "Antigravity CLI", "version": "1.6.4", "model": "gemini-helium", "effort": "high"},
+    {"id": "hermes-helium", "harness": "hermes", "harness_name": "Hermes Agent", "version": "v1.1.0", "model": "gemini-helium", "effort": null, "off": "Harbor 0.31.0 calls \"hermes version\", which Hermes no longer has", "connection": {"base_url": "https://generativelanguage.googleapis.com/v1beta/openai", "model_api_format": "openai_chat_completions"}},
+    {"id": "pi-neon", "harness": "pi", "harness_name": "Pi", "version": "1.11.0", "model": "gemini-4-neon", "effort": "high"},
+    {"id": "pi-opus", "harness": "pi", "harness_name": "Pi", "version": "1.11.0", "model": "opus-5.6", "effort": "high"},
+    {"id": "antigravity-neon", "harness": "antigravity-cli", "harness_name": "Antigravity CLI", "version": "1.6.4", "model": "gemini-4-neon", "effort": "high"},
+    {"id": "claude-code-opus", "harness": "claude-code", "harness_name": "Claude Code", "version": "2.1.358", "model": "opus-5.6", "effort": "high"}
+  ]
+}

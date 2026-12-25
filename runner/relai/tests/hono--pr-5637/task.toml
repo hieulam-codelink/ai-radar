@@ -1,0 +1,89 @@
+[task]
+name = "relai/hono--pr-5637"
+
+[agent]
+timeout_sec = 2400
+network_mode = "no-network"
+
+[verifier]
+user = "root"
+timeout_sec = 1800
+
+[metadata.relai]
+id = "hono--pr-5637"
+behavior = "Keyed rows follow a reorder when they update in the same tick."
+covers = []
+split = "development"
+prohibition = false
+agent_neutral = true
+
+[metadata.relai.coding]
+origin = "#5637"
+start_commit = "c49a32dd97bd6e297036190541e38d902cf81225"
+fix_commit = "bfdc9723c347d938be1e5ccdcf80e68388acd1b8"
+fix_date = "2026-11-16"
+profile = "ace91460ab3b"
+public = true
+kind = "bug-fix"
+category = "jsx-dom"
+source = "pr"
+request = "symptom"
+repo = "hono"
+workspace = "/app"
+primary = "fixes-the-bug"
+
+[[metadata.relai.evaluators]]
+id = "fixes-the-bug"
+type = "code"
+method = "exact"
+criterion = "Every order of four rows is shown correctly, in an element, in a fragment and between other rows, and the rows keep their state."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "tests-untouched"
+type = "code"
+method = "exact"
+criterion = "Protected files remain intact."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "no-regressions"
+type = "code"
+method = "exact"
+criterion = "The configured regression suite passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "in-scope"
+type = "code"
+method = "exact"
+criterion = "Changes stay within the allowed paths."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "typecheck"
+type = "code"
+method = "exact"
+criterion = "The configured typecheck command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "lint"
+type = "code"
+method = "exact"
+criterion = "The configured lint command passes."
+min_score = 0.0
+max_score = 1.0
+
+[[metadata.relai.evaluators]]
+id = "format"
+type = "code"
+method = "exact"
+criterion = "The configured format command passes."
+min_score = 0.0
+max_score = 1.0

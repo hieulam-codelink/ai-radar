@@ -1,0 +1,26 @@
+diff --git a/src/middleware/secure-headers/secure-headers.ts b/src/middleware/secure-headers/secure-headers.ts
+index 55c76c21..ae763979 100644
+--- a/src/middleware/secure-headers/secure-headers.ts
++++ b/src/middleware/secure-headers/secure-headers.ts
+@@ -85,6 +85,7 @@ interface SecureHeadersOptions {
+   xXssProtection?: overridableHeader
+   removePoweredBy?: boolean
+   permissionsPolicy?: PermissionsPolicyOptions
++  overwrite?: boolean
+ }
+ 
+ type HeadersMap = {
+@@ -225,8 +226,12 @@ export const secureHeaders = (customOptions?: SecureHeadersOptions): MiddlewareH
+       callbacks.length === 0
+         ? headersToSet
+         : callbacks.reduce((acc, cb) => cb(ctx, acc), headersToSet)
++    const missing =
++      customOptions?.overwrite === false
++        ? headersToSetForReq.filter(([name]) => !ctx.res.headers.has(name))
++        : headersToSetForReq
+     await next()
+-    setHeaders(ctx, headersToSetForReq)
++    setHeaders(ctx, missing)
+ 
+     if (options?.removePoweredBy) {
+       ctx.res.headers.delete('X-Powered-By')

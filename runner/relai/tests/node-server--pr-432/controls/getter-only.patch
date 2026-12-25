@@ -1,0 +1,19 @@
+diff --git a/src/response.ts b/src/response.ts
+index cf3bad0..80c1651 100644
+--- a/src/response.ts
++++ b/src/response.ts
+@@ -84,6 +84,14 @@ export class Response {
+   get headers(): Headers {
+     const cache = (this as LightResponse)[cacheKey] as InternalCache
+     if (cache) {
++      const blobType = this.#body instanceof Blob ? this.#body.type : ''
++      if (blobType && !(cache[2] instanceof Headers)) {
++        const typed = new Headers(cache[2] as HeadersInit)
++        if (!typed.has('content-type')) {
++          typed.set('content-type', blobType)
++        }
++        cache[2] = typed
++      }
+       if (!(cache[2] instanceof Headers)) {
+         cache[2] = new Headers(
+           (cache[2] ||

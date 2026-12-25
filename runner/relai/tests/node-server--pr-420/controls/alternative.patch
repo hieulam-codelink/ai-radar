@@ -1,0 +1,20 @@
+diff --git a/src/listener.ts b/src/listener.ts
+index f48f8c3..12e5bf1 100644
+--- a/src/listener.ts
++++ b/src/listener.ts
+@@ -363,10 +363,13 @@ const responseViaResponseObject = async (
+       let maxReadCount = 2
+       for (let i = 0; i < maxReadCount; i++) {
+         currentReadPromise ||= reader.read()
++        const failures: unknown[] = []
+         const chunk = await readWithoutBlocking(currentReadPromise).catch((e) => {
+-          console.error(e)
+-          done = true
++          failures.push(e)
+         })
++        if (failures.length) {
++          throw failures[0]
++        }
+         if (!chunk) {
+           if (i === 1) {
+             // XXX: In Node.js v24, some response bodies are not read all the way through until the next task queue,

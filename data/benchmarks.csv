@@ -1,0 +1,20 @@
+model_id,build,benchmark,score,cost_per_task_usd,minutes_per_task,first_token_s,harness,effort,evidence,source_url,checked_on,notes
+gemini-4-neon,,AA Intelligence Index,59,7.52,19.8,57.8,,xhigh,independent,https://artificialanalysis.ai/leaderboards/models,2026-12-23,Index version and date not shown in the page text read.
+gemini-helium,,AA Intelligence Index,55,3.8,11.8,25.63,,xhigh,independent,https://artificialanalysis.ai/leaderboards/models,2026-12-23,Index version and date not shown in the page text read.
+gpt-6.3-astra,,AA Intelligence Index,61,8.06,16.4,161.5,,max,independent,https://artificialanalysis.ai/leaderboards/models,2026-12-23,Index version and date not shown in the page text read.
+gpt-6.2-sol,,AA Intelligence Index,54,1.14,11.4,92.87,,max,independent,https://artificialanalysis.ai/leaderboards/models,2026-12-23,Index version and date not shown in the page text read.
+gpt-6-luna,,AA Intelligence Index,24,0.27,10.6,59.22,,max,independent,https://artificialanalysis.ai/leaderboards/models,2026-12-23,Index version and date not shown in the page text read.
+deepseek/deepseek-v4.1-flash-1214,1214,AA Intelligence Index,38,0.97,17.6,30.92,,max,independent,https://artificialanalysis.ai/leaderboards/models,2026-12-23,Index version and date not shown in the page text read.
+moonshotai/kimi-k3.1-pro,,AA Intelligence Index,43,4.59,40.2,154.07,,max,independent,https://artificialanalysis.ai/leaderboards/models,2026-12-23,Index version and date not shown in the page text read.
+gpt-6.3-astra,,Terminal-Bench 4.1,67.3,,,,not stated,not stated,vendor,https://openai.com/index/introducing-gpt-6-3-astra/,2026-12-23,
+gpt-6.2-sol,,Terminal-Bench 4.1,61.5,,,,not stated,not stated,vendor (competitor),https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214,2026-12-23,"Quoted in DeepSeek's comparison table, not by OpenAI."
+deepseek/deepseek-v4.1-flash-1214,1214,Terminal-Bench 4.1,61.1,,,,Claude Code,not stated,vendor,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214,2026-12-23,No independent run found yet.
+deepseek/deepseek-v4.1-flash-1017,1017,Terminal-Bench 4.1,38.5,,,,not stated,not stated,independent (second-hand),https://gpuwerk.com/blog/best-open-weight-coding-models/,2026-12-23,"Official board score quoted by a blog. Older build, not the one shortlisted."
+moonshotai/kimi-k3.1-pro,,Terminal-Bench 4.1,59.7,,,,Claude Code,not stated,independent (second-hand),https://gpuwerk.com/blog/best-open-weight-coding-models/,2026-12-23,Official board score quoted by a blog.
+moonshotai/kimi-k3.1-pro,,Terminal-Bench 4.1,68.2,,,,not stated,not stated,independent (second-hand),https://gpuwerk.com/blog/best-open-weight-coding-models/,2026-12-23,Artificial Analysis run quoted by a blog.
+zai-org/glm-5.3,,Terminal-Bench 4.1,41.2,,,,not stated,not stated,independent (second-hand),https://gpuwerk.com/blog/best-open-weight-coding-models/,2026-12-23,Official board score quoted by a blog.
+qwen/qwen4-35b-a3b,,Terminal-Bench 4.1,21.2,,,,not stated,xhigh,independent (second-hand),https://gpuwerk.com/blog/best-open-weight-coding-models/,2026-12-23,Artificial Analysis run quoted by a blog.
+moonshotai/kimi-k3.1-pro,,DeepSWE v1.1,75.5,,,,Claude Code,max,vendor,https://huggingface.co/moonshotai/Kimi-K3.1-Pro,2026-12-23,
+zai-org/glm-5.3,,DeepSWE v1.1,66.9,,,,mini-swe-agent,not stated,vendor,https://huggingface.co/zai-org/GLM-5.3,2026-12-23,
+gpt-6-luna,,DeepSWE v1.1,66.6,,,,not stated,max,vendor,https://openai.com/index/introducing-gpt-6-sol-and-luna/,2026-12-23,
+deepseek/deepseek-v4.1-flash-1017,1017,Terminal-Bench 4.1,39.2,,,,not stated,not stated,vendor,https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214,2026-12-23,"Older build, listed in DeepSeek's own comparison with the 1214 build."

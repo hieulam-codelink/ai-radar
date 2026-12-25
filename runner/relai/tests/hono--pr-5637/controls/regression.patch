@@ -1,0 +1,12 @@
+diff --git a/src/jsx/dom/render.ts b/src/jsx/dom/render.ts
+index 9a6b54ab..3d26bba7 100644
+--- a/src/jsx/dom/render.ts
++++ b/src/jsx/dom/render.ts
+@@ -611,7 +611,6 @@ export const build = (context: Context, node: NodeObject, children?: Child[]): v
+           if (isNodeString(child)) {
+             if ((oldChild as unknown as NodeString).t !== child.t) {
+               ;(oldChild as unknown as NodeString).t = child.t // update text content
+-              ;(oldChild as unknown as NodeString).d = true
+             }
+             child = oldChild
+           } else {

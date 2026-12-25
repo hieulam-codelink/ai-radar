@@ -1,0 +1,18 @@
+image = "node:24-bookworm@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f"
+workspace = "/app"
+install = "npm install -g pnpm@11.9.0 && pnpm install --frozen-lockfile"
+test_globs = ["test/**"]
+replay = "node node_modules/vitest/vitest.mjs run {tests}"
+replay_globs = ["test/**/*.test.ts"]
+install_files = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml"]
+
+known_failures = ["test/serve-static.test.ts > Should handle read permission errors gracefully: root can read the file it makes unreadable"]
+
+[env]
+CI = "1"
+
+[commands]
+test = { command = "node node_modules/vitest/vitest.mjs run --testNamePattern '^(?!.*Should handle read permission errors gracefully)'", timeout_sec = 300 }
+typecheck = { command = "node node_modules/typescript/bin/tsc --noEmit" }
+lint = { command = "node node_modules/eslint/bin/eslint.js src test" }
+format = { command = "node node_modules/prettier/bin/prettier.cjs --config .prettierrc --no-editorconfig --check \"src/**/*.{js,ts}\" \"test/**/*.{js,ts}\"" }

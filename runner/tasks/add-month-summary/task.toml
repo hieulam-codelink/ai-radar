@@ -1,0 +1,27 @@
+schema_version = "1.4"
+# The finished project folder is copied into the grading container.
+artifacts = ["/app"]
+
+[task]
+name = "ai-radar/add-month-summary"
+description = "Add a monthly summary of loans"
+
+[metadata]
+domain = "building features"
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+build_timeout_sec = 600.0
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240
+
+[verifier]
+timeout_sec = 300.0
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024

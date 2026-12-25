@@ -1,0 +1,53 @@
+{
+ "first_command": {
+  "command": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false --project main --project jsx-runtime-default --project jsx-runtime-dom --testNamePattern '^(?!.*Time in seconds)' src/",
+  "timeout_sec": 600
+ },
+ "controls": [
+  {
+   "id": "alternative",
+   "expect": {
+    "fixes-the-bug": 1.0,
+    "tests-untouched": 1.0,
+    "no-regressions": 1.0,
+    "in-scope": 1.0,
+    "typecheck": 1.0,
+    "lint": 1.0,
+    "format": 1.0
+   },
+   "patch": "alternative.patch"
+  },
+  {
+   "id": "error-boundary-only",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "error-boundary-only.patch"
+  },
+  {
+   "id": "suspense-only",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "suspense-only.patch"
+  },
+  {
+   "id": "regression",
+   "solve": true,
+   "expect": {
+    "no-regressions": 0
+   },
+   "patch": "regression.patch"
+  },
+  {
+   "id": "joined",
+   "expect": {
+    "fixes-the-bug": 0,
+    "no-regressions": 1
+   },
+   "patch": "joined.patch"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+diff --git a/src/websocket.ts b/src/websocket.ts
+index 60eb26a..5cd38a0 100644
+--- a/src/websocket.ts
++++ b/src/websocket.ts
+@@ -214,6 +214,7 @@ export const setupWebSocket = (options: {
+     })
+   }
+ 
++  const abortController = new AbortController()
+   server.on('upgrade', async (request, socket: Duplex, head) => {
+     // Nothing listens on the socket once Node hands it to this listener. Without an error
+     // listener a connection reset is emitted as an unhandled 'error' event and crashes the
+@@ -229,7 +230,6 @@ export const setupWebSocket = (options: {
+     }
+ 
+     // A closed socket leaves its waiter behind while the application handles the request.
+-    const abortController = new AbortController()
+     let handled = false
+     const reclaimWaiterOnClose = () => {
+       rejectWaiter(request)

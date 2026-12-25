@@ -1,0 +1,13 @@
+diff --git a/src/utils/jwt/jwt.ts b/src/utils/jwt/jwt.ts
+index d73dfe12..b5b4b27c 100644
+--- a/src/utils/jwt/jwt.ts
++++ b/src/utils/jwt/jwt.ts
+@@ -42,7 +42,7 @@ export interface TokenHeader {
+ }
+ 
+ // `typ` is a media type, so it is case-insensitive and `application/` may be omitted (RFC 7515 4.1.9)
+-const normalizeTyp = (typ: string): string => typ.toLowerCase().replace(/^application\//, '')
++const normalizeTyp = (typ: string): string => typ
+ 
+ const isTyp = (value: unknown, expected: string | string[]): boolean =>
+   typeof value === 'string' &&

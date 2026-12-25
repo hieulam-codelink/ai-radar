@@ -1,0 +1,942 @@
+{
+  "repo": "node-server",
+  "scans": [
+    {
+      "at": "2026-12-24T13:43:47+00:00",
+      "branch": "main",
+      "head": "efd282e7c2ac1df10eac33bd9311b2929e580bbd",
+      "since": "2026-10-15",
+      "until": null,
+      "max_files": null,
+      "scanned": 43,
+      "added": 29,
+      "already_recorded": 0,
+      "no_tests": 12,
+      "only_tests": 2,
+      "too_many_files": 0
+    }
+  ],
+  "candidates": [
+    {
+      "id": "pr-453",
+      "ref": "#453",
+      "subject": "chore: migrate to Vite+ (#453)",
+      "start": "281df1be468087b8e04b10ab4472088e4d1acd46",
+      "fix": "4629d8ffd1e379b8f5db62c691006f01a78f908c",
+      "fix_date": "2026-12-24",
+      "merge_commit": false,
+      "tests": [
+        "test/early-hints.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        ".prettierrc",
+        ".vscode/settings.json",
+        "eslint.config.mjs",
+        "package.json",
+        "pnpm-lock.yaml",
+        "tsconfig.json",
+        "tsdown.config.ts",
+        "vite.config.ts",
+        "vitest.config.ts"
+      ],
+      "lines": 3254,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-001debfafe",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "1637643bfbd945a527b86bd4728aed0bcada2445",
+      "fix": "001debfafeb1e39b55c9dd69aa99cfa0e660252b",
+      "fix_date": "2026-12-15",
+      "merge_commit": false,
+      "tests": [
+        "test/serve-static.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/serve-static.ts"
+      ],
+      "lines": 43,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-1637643bfb",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "d25d396b6761b44fc3a2348b67065b1041673026",
+      "fix": "1637643bfbd945a527b86bd4728aed0bcada2445",
+      "fix_date": "2026-12-15",
+      "merge_commit": false,
+      "tests": [
+        "test/content-length.test.ts",
+        "test/listener.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/listener.ts"
+      ],
+      "lines": 9,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-d25d396b67",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "67adbd783b1026260610e4d7ae7dd1910875e227",
+      "fix": "d25d396b6761b44fc3a2348b67065b1041673026",
+      "fix_date": "2026-12-15",
+      "merge_commit": false,
+      "tests": [
+        "test/serve-static.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/serve-static.ts"
+      ],
+      "lines": 33,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-67adbd783b",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "fd82a10e21da4e5fb0984b205692413cb89f8738",
+      "fix": "67adbd783b1026260610e4d7ae7dd1910875e227",
+      "fix_date": "2026-12-15",
+      "merge_commit": false,
+      "tests": [
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 21,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-fd82a10e21",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "2aa4abed0a162ea7ea849b89d2c0e5fa7a402f63",
+      "fix": "fd82a10e21da4e5fb0984b205692413cb89f8738",
+      "fix_date": "2026-12-15",
+      "merge_commit": false,
+      "tests": [
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 37,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-2aa4abed0a",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "afb4998b262a1252d0b188fdc6f3c04a5c6edae0",
+      "fix": "2aa4abed0a162ea7ea849b89d2c0e5fa7a402f63",
+      "fix_date": "2026-12-15",
+      "merge_commit": false,
+      "tests": [
+        "test/listener.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/listener.ts"
+      ],
+      "lines": 21,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-afb4998b26",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "193898de4b1fb95026ceebcd4beb3368fc576089",
+      "fix": "afb4998b262a1252d0b188fdc6f3c04a5c6edae0",
+      "fix_date": "2026-12-15",
+      "merge_commit": false,
+      "tests": [
+        "test/url.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/url.ts"
+      ],
+      "lines": 42,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-193898de4b",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "d17774d83ef296da1f0aa6d43b34b82e80b5f175",
+      "fix": "193898de4b1fb95026ceebcd4beb3368fc576089",
+      "fix_date": "2026-12-15",
+      "merge_commit": false,
+      "tests": [
+        "test/url.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/url.ts"
+      ],
+      "lines": 19,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-441",
+      "ref": "#441",
+      "subject": "fix(websocket): abort the upgrade request signal when the client disconnects (#441)",
+      "start": "fc6a1a57527abcd4dd421ca1c73ddd8db567e13f",
+      "fix": "942a41794f010018f2d220d08ea11c72b24e8b97",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 91,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "942a41794f010018f2d220d08ea11c72b24e8b97",
+          "applied": true,
+          "exit": 0,
+          "seconds": 1.5,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-441/fix.log"
+        },
+        "start": {
+          "rev": "fc6a1a57527abcd4dd421ca1c73ddd8db567e13f",
+          "applied": true,
+          "exit": 1,
+          "seconds": 6.4,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/node-server/logs/pr-441/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Recent fixes and features with tests, in different areas, chosen for the first round of ten",
+        "by": "agent",
+        "at": "2026-12-24T14:34:49+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T14:32:18+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run test/websocket.test.ts",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "bug-fix",
+        "public": true,
+        "scope": [
+          "src/**",
+          "test/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "When a client's connection breaks (it is reset) while my application is still handling its WebSocket upgrade request, `c.req.raw.signal` is never aborted, so the application keeps working for nobody. For normal requests it is aborted. Please abort it for upgrade requests too. Once the application has answered, the signal should not be aborted any more.\n",
+        "behavior": "The signal of an upgrade request aborts when the connection breaks early.",
+        "criterion": "The signal aborts only for the client whose connection was reset while the application was running. It does not abort after a refused upgrade or after an open WebSocket is closed.",
+        "category": "websocket",
+        "notes": "The original tests check one client and a refused upgrade. The hidden tests add two clients at once and a WebSocket that is closed later."
+      },
+      "task": "node-server--pr-441"
+    },
+    {
+      "id": "pr-440",
+      "ref": "#440",
+      "subject": "fix(websocket): return 400 for an upgrade request with an invalid URL (#440)",
+      "start": "8917a8b140ba96b6298f905912eb4aaccd6592e2",
+      "fix": "fc6a1a57527abcd4dd421ca1c73ddd8db567e13f",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 48,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "fc6a1a57527abcd4dd421ca1c73ddd8db567e13f",
+          "applied": true,
+          "exit": 0,
+          "seconds": 1.3,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-440/fix.log"
+        },
+        "start": {
+          "rev": "8917a8b140ba96b6298f905912eb4aaccd6592e2",
+          "applied": true,
+          "exit": 1,
+          "seconds": 1.4,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/node-server/logs/pr-440/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Two recent bug fixes with tests, chosen for this trial",
+        "by": "agent",
+        "at": "2026-12-24T13:46:35+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T13:45:05+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run test/websocket.test.ts",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "bug-fix",
+        "public": true,
+        "scope": [
+          "src/**",
+          "test/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "When a client sends a WebSocket upgrade request with an invalid URL, for example with `Host: exa[mple`, our server answers 500. The same request without the upgrade gets 400. Upgrade requests with an invalid URL should get 400 too, and the application should not be called for them.\n",
+        "behavior": "A WebSocket upgrade request with an invalid URL gets 400.",
+        "criterion": "Invalid Host headers and absolute targets get 400 without calling the application, and a valid upgrade still gets 101.",
+        "category": "websocket",
+        "notes": "The original tests spy on app.fetch; the hidden tests count calls through the public option instead."
+      },
+      "task": "node-server--pr-440"
+    },
+    {
+      "id": "pr-438",
+      "ref": "#438",
+      "subject": "fix(serve-static): run onFound before creating the response (#438)",
+      "start": "e6efc12842780966df5f9c62097c43dc658addd6",
+      "fix": "8917a8b140ba96b6298f905912eb4aaccd6592e2",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "test/serve-static.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/serve-static.ts"
+      ],
+      "lines": 257,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "8917a8b140ba96b6298f905912eb4aaccd6592e2",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.9,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-438/fix.log"
+        },
+        "start": {
+          "rev": "e6efc12842780966df5f9c62097c43dc658addd6",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.9,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-438/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Recent fixes and features with tests, in different areas, chosen for the first round of ten",
+        "by": "agent",
+        "at": "2026-12-24T14:34:49+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T14:31:49+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run test/serve-static.test.ts",
+        "start_fails": true,
+        "fix_passes": false,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "bug-fix",
+        "public": true,
+        "scope": [
+          "src/**",
+          "test/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "Headers that I set with `c.header()` in the `onFound` option of `serveStatic` are missing from the response when I call `app.request()`, or when the server runs with `overrideGlobalObjects: false`. With a default server they are sent. They should always be sent, and a `Content-Type` set in `onFound` should win over the default one.\n",
+        "behavior": "Headers set in onFound reach the response with the native Response too.",
+        "criterion": "For whole files, HEAD, ranges, ranges outside the file and precompressed files, the headers set in onFound are sent through app.request(), with the native Response and with a default server.",
+        "category": "static-files",
+        "notes": "The original tests also cover a status set in onFound and a stream that is never opened when onFound throws. The request does not mention them, so the hidden tests leave them out."
+      },
+      "task": "node-server--pr-438"
+    },
+    {
+      "id": "pr-431",
+      "ref": "#431",
+      "subject": "fix(request): do not give the native Request's signal to user code (#431)",
+      "start": "ea47965371019e5ae80cd9e403863f20d0fa1066",
+      "fix": "e6efc12842780966df5f9c62097c43dc658addd6",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "test/request.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/request.ts"
+      ],
+      "lines": 89,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-433",
+      "ref": "#433",
+      "subject": "fix: align WebSocket upgrade request headers with regular HTTP requests (#433)",
+      "start": "3f42ffa908ebd932fdd5a2b951eda6e3a8a8b7b9",
+      "fix": "ea47965371019e5ae80cd9e403863f20d0fa1066",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "test/upgrade-header-parity.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 111,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-432",
+      "ref": "#432",
+      "subject": "fix(response): use a Blob body's type as the default Content-Type (#432)",
+      "start": "9e470d21f5cbe2af8815ea1c9ff6e53f2f6eb2a1",
+      "fix": "3f42ffa908ebd932fdd5a2b951eda6e3a8a8b7b9",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "test/listener.test.ts",
+        "test/response.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/response.ts"
+      ],
+      "lines": 24,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "3f42ffa908ebd932fdd5a2b951eda6e3a8a8b7b9",
+          "applied": true,
+          "exit": 0,
+          "seconds": 0.8,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-432/fix.log"
+        },
+        "start": {
+          "rev": "9e470d21f5cbe2af8815ea1c9ff6e53f2f6eb2a1",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.8,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/node-server/logs/pr-432/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Two recent bug fixes with tests, chosen for this trial",
+        "by": "agent",
+        "at": "2026-12-24T13:46:35+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T13:45:07+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run test/listener.test.ts test/response.test.ts",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "bug-fix",
+        "public": true,
+        "scope": [
+          "src/**",
+          "test/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "Returning a Blob that has a type sends the wrong Content-Type. For example `new Response(new Blob([data], { type: 'image/png' }))` arrives as `text/plain; charset=UTF-8`. It should use the Blob's own type, like the standard `Response` does. If I set a Content-Type myself, that one should still be used.\n",
+        "behavior": "A typed Blob's type is the default Content-Type.",
+        "criterion": "A typed Blob is sent with its own type, and a Content-Type set by the application still wins.",
+        "category": "response",
+        "notes": "One original test checks an internal cache key, which would reject other correct fixes. The hidden tests only use the public listener."
+      },
+      "task": "node-server--pr-432"
+    },
+    {
+      "id": "pr-439",
+      "ref": "#439",
+      "subject": "fix(serve-static): check the path returned by rewriteRequestPath (#439)",
+      "start": "3c196345fe048ee219a4ff05ea616488858fbdfb",
+      "fix": "9e470d21f5cbe2af8815ea1c9ff6e53f2f6eb2a1",
+      "fix_date": "2026-12-14",
+      "merge_commit": false,
+      "tests": [
+        "test/serve-static.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/serve-static.ts"
+      ],
+      "lines": 50,
+      "state": "replayed",
+      "replays": {
+        "fix": {
+          "rev": "9e470d21f5cbe2af8815ea1c9ff6e53f2f6eb2a1",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.8,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-439/fix.log"
+        },
+        "start": {
+          "rev": "3c196345fe048ee219a4ff05ea616488858fbdfb",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.9,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-439/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": null,
+      "replayed": {
+        "at": "2026-12-24T13:45:04+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run test/serve-static.test.ts",
+        "start_fails": true,
+        "fix_passes": false,
+        "start_timed_out": false
+      }
+    },
+    {
+      "id": "c-750152a215",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "60ada8d3129f884f22977b70bcf14fe224b55eff",
+      "fix": "750152a215d4de986b8b58b61fa24615b69732ac",
+      "fix_date": "2026-11-20",
+      "merge_commit": false,
+      "tests": [
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 36,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-ca7f5db09f",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "92e9a1c4645364e53a1eaffce908a4eea48cf8df",
+      "fix": "ca7f5db09fc50ef735ffb4b6002f8dd263d6fc58",
+      "fix_date": "2026-11-20",
+      "merge_commit": false,
+      "tests": [
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 54,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-421",
+      "ref": "#421",
+      "subject": "fix: support native Request and Response with Symbol.hasInstance (#421)",
+      "start": "348e88587ae1f0d2a53d26fdd8c16e54c7db5d2b",
+      "fix": "9f7a5cbf68dff5cb7f6ed3aded98c6ff3ee4802a",
+      "fix_date": "2026-11-17",
+      "merge_commit": false,
+      "tests": [
+        "test/request.test.ts",
+        "test/response.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/request.ts",
+        "src/response.ts"
+      ],
+      "lines": 50,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-428",
+      "ref": "#428",
+      "subject": "fix: add bytes() to the lightweight Request and Response (#428)",
+      "start": "1fc1dfc6c5c6c40c49618f3e21d97554e74acddf",
+      "fix": "825f29eac983a43a7906b04ffd4e00c8d6646868",
+      "fix_date": "2026-11-17",
+      "merge_commit": false,
+      "tests": [
+        "test/request.test.ts",
+        "test/response.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/request.ts",
+        "src/response.ts"
+      ],
+      "lines": 35,
+      "state": "replayed",
+      "replays": {
+        "fix": {
+          "rev": "825f29eac983a43a7906b04ffd4e00c8d6646868",
+          "applied": true,
+          "exit": 0,
+          "seconds": 0.6,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-428/fix.log"
+        },
+        "start": {
+          "rev": "1fc1dfc6c5c6c40c49618f3e21d97554e74acddf",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.6,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/node-server/logs/pr-428/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": null,
+      "replayed": {
+        "at": "2026-12-24T13:45:28+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run test/request.test.ts test/response.test.ts",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      }
+    },
+    {
+      "id": "pr-420",
+      "ref": "#420",
+      "subject": "fix(listener): do not send a complete response when the body fails during the early read (#420)",
+      "start": "f22b99c954783365d357bc1dbb19dcd5924e06e3",
+      "fix": "3463817b49c6546c635f5eca867ad78289512679",
+      "fix_date": "2026-11-12",
+      "merge_commit": false,
+      "tests": [
+        "test/listener.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/listener.ts"
+      ],
+      "lines": 44,
+      "state": "kept",
+      "replays": {
+        "fix": {
+          "rev": "3463817b49c6546c635f5eca867ad78289512679",
+          "applied": true,
+          "exit": 0,
+          "seconds": 0.9,
+          "timed_out": false,
+          "limit_sec": 900,
+          "log": "work/screening/node-server/logs/pr-420/fix.log"
+        },
+        "start": {
+          "rev": "f22b99c954783365d357bc1dbb19dcd5924e06e3",
+          "applied": true,
+          "exit": 1,
+          "seconds": 0.8,
+          "timed_out": false,
+          "limit_sec": 120,
+          "log": "work/screening/node-server/logs/pr-420/start.log"
+        }
+      },
+      "cases": [],
+      "verdict": {
+        "decision": "keep",
+        "reason": "Recent fixes and features with tests, in different areas, chosen for the first round of ten",
+        "by": "agent",
+        "at": "2026-12-24T14:34:49+00:00"
+      },
+      "replayed": {
+        "at": "2026-12-24T14:32:11+00:00",
+        "command": "node node_modules/vitest/vitest.mjs run test/listener.test.ts",
+        "start_fails": true,
+        "fix_passes": true,
+        "start_timed_out": false
+      },
+      "design": {
+        "request": "symptom",
+        "kind": "bug-fix",
+        "public": true,
+        "scope": [
+          "src/**",
+          "test/**",
+          "README.md"
+        ],
+        "evidence": "Written from the merged pull request; its behavior matches what the regular HTTP path or the standard Response already does.",
+        "instruction": "With `overrideGlobalObjects: false`, when the body stream of a response fails right at the start, the client still gets a complete 200, with an empty or cut-off body. It looks like a success. Nothing has been sent at that point, so the client should get a 500.\n",
+        "behavior": "A body that fails before anything is sent gives a 500.",
+        "criterion": "A body stream that fails before or right after its first chunk gives a 500. One that fails later still streams and is cut off.",
+        "category": "response",
+        "notes": "The original tests build the response with the internal GlobalResponse. The hidden tests use the public overrideGlobalObjects option instead."
+      },
+      "task": "node-server--pr-420"
+    },
+    {
+      "id": "pr-419",
+      "ref": "#419",
+      "subject": "fix(utils): cancel late HTTP/2 response bodies (#419)",
+      "start": "4b885d3d8fcd8d018bdec5e493c37650a38d6b5b",
+      "fix": "f22b99c954783365d357bc1dbb19dcd5924e06e3",
+      "fix_date": "2026-11-12",
+      "merge_commit": false,
+      "tests": [
+        "test/listener.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils.ts"
+      ],
+      "lines": 232,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-412",
+      "ref": "#412",
+      "subject": "fix(listener): cancel the response body when the client has already disconnected (#412)",
+      "start": "653ec79f3ba17d1677b449bae41d820f14ad3a81",
+      "fix": "4b885d3d8fcd8d018bdec5e493c37650a38d6b5b",
+      "fix_date": "2026-11-12",
+      "merge_commit": false,
+      "tests": [
+        "test/listener.test.ts",
+        "test/utils.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils.ts"
+      ],
+      "lines": 83,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-417",
+      "ref": "#417",
+      "subject": "fix(utils): do not chain a promise per chunk while streaming a response (#417)",
+      "start": "7da431bc779938a844dc89e480217c347753bf1b",
+      "fix": "653ec79f3ba17d1677b449bae41d820f14ad3a81",
+      "fix_date": "2026-11-12",
+      "merge_commit": false,
+      "tests": [
+        "test/utils.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/utils.ts"
+      ],
+      "lines": 51,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "pr-409",
+      "ref": "#409",
+      "subject": "fix(request): forward duplex to the native request (#409)",
+      "start": "abe63c84bd72107fd954717a70a0bf68029ce267",
+      "fix": "7da431bc779938a844dc89e480217c347753bf1b",
+      "fix_date": "2026-11-12",
+      "merge_commit": false,
+      "tests": [
+        "test/request.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/request.ts"
+      ],
+      "lines": 33,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-cc4298606d",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "123f78269626704eb7f4d85a9529e357315ba051",
+      "fix": "cc4298606df1be70948854e9cefa63d019035f63",
+      "fix_date": "2026-11-11",
+      "merge_commit": false,
+      "tests": [
+        "test/serve-static.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/serve-static.ts"
+      ],
+      "lines": 30,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-cfaa79f76d",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "61cc0267e613e684401f17c27538ba3bf97339a4",
+      "fix": "cfaa79f76dbb0fe9f539438c0c585d94ed7cd01f",
+      "fix_date": "2026-11-02",
+      "merge_commit": false,
+      "tests": [
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 111,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-61cc0267e6",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "a152a45b4941f5100c43ca662e0d6db0e60d851e",
+      "fix": "61cc0267e613e684401f17c27538ba3bf97339a4",
+      "fix_date": "2026-11-02",
+      "merge_commit": false,
+      "tests": [
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/websocket.ts"
+      ],
+      "lines": 87,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    },
+    {
+      "id": "c-fb97395ec3",
+      "ref": null,
+      "subject": "Merge commit from fork",
+      "start": "4b47a0d8a5c12ed69a9f8493df69918f62fb61c0",
+      "fix": "fb97395ec36af66567c76976e741110b02804d1c",
+      "fix_date": "2026-11-02",
+      "merge_commit": false,
+      "tests": [
+        "test/listener.test.ts",
+        "test/serve-static.test.ts",
+        "test/url.test.ts",
+        "test/websocket.test.ts"
+      ],
+      "deleted_tests": [],
+      "sources": [
+        "src/request.ts",
+        "src/url.ts",
+        "src/websocket.ts"
+      ],
+      "lines": 238,
+      "state": "inventoried",
+      "replays": {},
+      "cases": [],
+      "verdict": null
+    }
+  ]
+}

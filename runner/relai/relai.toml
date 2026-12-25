@@ -1,0 +1,13 @@
+[judge]
+mode = "subagent"
+
+[runner]
+kind = "harbor"
+isolation = "container"
+
+[harbor]
+version = "0.31.0"
+
+[coding_evals]
+repos = { node-server = "https://github.com/honojs/node-server.git", hono = "https://github.com/honojs/hono.git" }
+task_code = "shareable"

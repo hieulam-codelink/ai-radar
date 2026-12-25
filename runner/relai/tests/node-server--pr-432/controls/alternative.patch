@@ -1,0 +1,21 @@
+diff --git a/src/response.ts b/src/response.ts
+index cf3bad0..b7c5399 100644
+--- a/src/response.ts
++++ b/src/response.ts
+@@ -77,7 +77,15 @@ export class Response {
+       body instanceof Blob ||
+       body instanceof Uint8Array
+     ) {
+-      ;(this as any)[cacheKey] = [init?.status || 200, body ?? null, headers || init?.headers]
++      let cacheHeaders = headers || init?.headers
++      if (body instanceof Blob && body.type) {
++        const typed = new Headers(cacheHeaders)
++        if (!typed.has('content-type')) {
++          typed.set('content-type', body.type)
++        }
++        cacheHeaders = typed
++      }
++      ;(this as any)[cacheKey] = [init?.status || 200, body ?? null, cacheHeaders]
+     }
+   }
+ 

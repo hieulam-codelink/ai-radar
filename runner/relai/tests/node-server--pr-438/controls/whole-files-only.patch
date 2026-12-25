@@ -1,0 +1,14 @@
+diff --git a/src/serve-static.ts b/src/serve-static.ts
+index 08e3b09..3aa115b 100644
+--- a/src/serve-static.ts
++++ b/src/serve-static.ts
+@@ -212,7 +212,8 @@ export const serveStatic = <E extends Env = any>(
+       result = c.body(null)
+     } else if (!range) {
+       c.header('Content-Length', size.toString())
+-      result = c.body(createStreamBody(createReadStream(path)), 200)
++      await options.onFound?.(path, c)
++      return c.body(createStreamBody(createReadStream(path)), 200)
+     } else {
+       c.header('Accept-Ranges', 'bytes')
+ 

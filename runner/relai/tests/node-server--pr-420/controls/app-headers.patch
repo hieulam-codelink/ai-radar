@@ -1,0 +1,21 @@
+--- a/src/listener.ts
++++ b/src/listener.ts
+@@ -363,10 +363,17 @@
+       let maxReadCount = 2
+       for (let i = 0; i < maxReadCount; i++) {
+         currentReadPromise ||= reader.read()
++        let failed = false
+         const chunk = await readWithoutBlocking(currentReadPromise).catch((e) => {
+           console.error(e)
+-          done = true
++          failed = true
+         })
++        if (failed) {
++          // Nothing has been sent yet
++          outgoing.writeHead(500, resHeaderRecord)
++          outgoing.end()
++          return
++        }
+         if (!chunk) {
+           if (i === 1) {
+             // XXX: In Node.js v24, some response bodies are not read all the way through until the next task queue,

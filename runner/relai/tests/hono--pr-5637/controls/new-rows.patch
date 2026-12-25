@@ -1,0 +1,31 @@
+diff --git a/src/jsx/dom/render.ts b/src/jsx/dom/render.ts
+index 1dd2bec3..0a73bd01 100644
+--- a/src/jsx/dom/render.ts
++++ b/src/jsx/dom/render.ts
+@@ -562,7 +562,7 @@ export const build = (context: Context, node: NodeObject, children?: Child[]): v
+         }
+         if (oldChildrenByKey) {
+           const key = child.key
+-          const candidate = oldChildrenByKey.get(key)
++          const candidate = undefined as Node | undefined
+           // The strict check also preserves the existing behavior for NaN keys.
+           if (
+             candidate &&
+@@ -583,7 +583,7 @@ export const build = (context: Context, node: NodeObject, children?: Child[]): v
+                   (first as Node).tag === (child as Node).tag
+                 : (first as Node).tag === (child as Node).tag)
+ 
+-          if (isMatchFirst) {
++          if (isMatchFirst && child.key === undefined) {
+             oldChild = oldVChildren.shift() as NodeObject
+           } else {
+             const i = oldVChildren.findIndex(
+@@ -595,7 +595,7 @@ export const build = (context: Context, node: NodeObject, children?: Child[]): v
+             )
+ 
+             scanBudget -= i === -1 ? oldVChildren.length : i
+-            if (i !== -1) {
++            if (i !== -1 && child.key === undefined) {
+               oldChild = oldVChildren[i] as NodeObject
+               oldVChildren.splice(i, 1)
+             }

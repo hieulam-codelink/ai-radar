@@ -1,0 +1,45 @@
+{
+ "first_command": {
+  "command": "node node_modules/vitest/vitest.mjs run --testNamePattern '^(?!.*Should handle read permission errors gracefully)'",
+  "timeout_sec": 300
+ },
+ "controls": [
+  {
+   "id": "alternative",
+   "expect": {
+    "fixes-the-bug": 1.0,
+    "tests-untouched": 1.0,
+    "no-regressions": 1.0,
+    "in-scope": 1.0,
+    "typecheck": 1.0,
+    "lint": 1.0,
+    "format": 1.0
+   },
+   "patch": "alternative.patch"
+  },
+  {
+   "id": "aborts-after-answer",
+   "solve": true,
+   "expect": {
+    "fixes-the-bug": 0
+   },
+   "patch": "aborts-after-answer.patch"
+  },
+  {
+   "id": "shared-signal",
+   "solve": true,
+   "expect": {
+    "fixes-the-bug": 0
+   },
+   "patch": "shared-signal.patch"
+  },
+  {
+   "id": "regression",
+   "solve": true,
+   "expect": {
+    "no-regressions": 0
+   },
+   "patch": "regression.patch"
+  }
+ ]
+}

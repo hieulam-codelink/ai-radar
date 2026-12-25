@@ -1,0 +1,1 @@
+When a client sends a WebSocket upgrade request with an invalid URL, for example with `Host: exa[mple`, our server answers 500. The same request without the upgrade gets 400. Upgrade requests with an invalid URL should get 400 too, and the application should not be called for them.

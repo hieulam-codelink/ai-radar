@@ -1,0 +1,13 @@
+diff --git a/src/listener.ts b/src/listener.ts
+index cf49fc1..181db7c 100644
+--- a/src/listener.ts
++++ b/src/listener.ts
+@@ -388,7 +388,7 @@ const responseViaResponseObject = async (
+       }
+ 
+       if (done && !('content-length' in resHeaderRecord)) {
+-        resHeaderRecord['content-length'] = values.reduce((acc, value) => acc + value.length, 0)
++        resHeaderRecord['content-length'] = values.reduce((acc, value) => acc + value.length, 1)
+       }
+     }
+ 

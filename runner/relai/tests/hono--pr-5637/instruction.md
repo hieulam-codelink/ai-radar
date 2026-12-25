@@ -1,0 +1,1 @@
+In `hono/jsx/dom`, a keyed list can end up in the wrong order on the page. It happens when I reorder the list and its rows update their own state at the same time: rows `a, b, c, d` reordered to `b, c, d, a` are shown as `d, a, b, c`. It can also go wrong when only one row updates after the reorder. The page should show the new order, and the rows should keep their state.

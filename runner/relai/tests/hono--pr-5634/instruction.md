@@ -1,0 +1,1 @@
+Please add an `overwrite` option to the `secureHeaders` middleware. By default it is `true` and nothing changes: the middleware replaces a header that the response already has. With `overwrite: false`, it keeps the headers that the response already has, and only adds the ones that are missing.

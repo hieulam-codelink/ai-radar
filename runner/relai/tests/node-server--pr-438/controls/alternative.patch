@@ -1,0 +1,50 @@
+diff --git a/src/serve-static.ts b/src/serve-static.ts
+index 08e3b09..03d7b99 100644
+--- a/src/serve-static.ts
++++ b/src/serve-static.ts
+@@ -201,7 +201,7 @@ export const serveStatic = <E extends Env = any>(
+       }
+     }
+ 
+-    let result
++    let respond: () => Response
+     const size = stats.size
+     const range = c.req.header('range') || ''
+     c.header('Last-Modified', stats.mtime.toUTCString())
+@@ -209,10 +209,10 @@ export const serveStatic = <E extends Env = any>(
+     if (c.req.method === 'HEAD') {
+       c.header('Content-Length', size.toString())
+       c.status(200)
+-      result = c.body(null)
++      respond = () => c.body(null)
+     } else if (!range) {
+       c.header('Content-Length', size.toString())
+-      result = c.body(createStreamBody(createReadStream(path)), 200)
++      respond = () => c.body(createStreamBody(createReadStream(path)), 200)
+     } else {
+       c.header('Accept-Ranges', 'bytes')
+ 
+@@ -226,20 +226,19 @@ export const serveStatic = <E extends Env = any>(
+ 
+       if (!resolvedRange) {
+         c.header('Content-Range', `bytes */${size}`)
+-        result = c.body(null, 416)
++        respond = () => c.body(null, 416)
+       } else {
+         const { start, end } = resolvedRange
+         const chunkSize = end - start + 1
+-        const stream = createReadStream(path, { start, end })
+ 
+         c.header('Content-Length', chunkSize.toString())
+         c.header('Content-Range', `bytes ${start}-${end}/${size}`)
+ 
+-        result = c.body(createStreamBody(stream), 206)
++        respond = () => c.body(createStreamBody(createReadStream(path, { start, end })), 206)
+       }
+     }
+ 
+     await options.onFound?.(path, c)
+-    return result
++    return respond()
+   }
+ }

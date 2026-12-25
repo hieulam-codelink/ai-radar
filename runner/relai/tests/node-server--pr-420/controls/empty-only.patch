@@ -1,0 +1,14 @@
+diff --git a/src/listener.ts b/src/listener.ts
+index f48f8c3..69922f8 100644
+--- a/src/listener.ts
++++ b/src/listener.ts
+@@ -364,6 +364,9 @@ const responseViaResponseObject = async (
+       for (let i = 0; i < maxReadCount; i++) {
+         currentReadPromise ||= reader.read()
+         const chunk = await readWithoutBlocking(currentReadPromise).catch((e) => {
++          if (!values.length) {
++            throw e
++          }
+           console.error(e)
+           done = true
+         })

@@ -1,0 +1,13 @@
+diff --git a/src/utils/jwt/jwt.ts b/src/utils/jwt/jwt.ts
+index d73dfe12..bd7ffd46 100644
+--- a/src/utils/jwt/jwt.ts
++++ b/src/utils/jwt/jwt.ts
+@@ -227,7 +227,7 @@ export const verifyWithJwks = async (
+ 
+   const header = decodeHeader(token)
+ 
+-  if (!isTokenHeader(header, verifyOpts.typ)) {
++  if (!isTokenHeader(header)) {
+     throw new JwtHeaderInvalid(header)
+   }
+   if (!header.kid) {
